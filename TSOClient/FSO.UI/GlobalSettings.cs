@@ -48,6 +48,7 @@ namespace FSO.Client
         {
             { "ShowHints", "true"},
             { "CurrentLang", "english" },
+            { "UILanguage", "russian" }, // sims-online fork: UI string tables language, separate from CurrentLang so existing installs switch too
             { "ClientVersion", "0"},
             { "DebugEnabled", "false"},
             { "ScaleUI", "false"},
@@ -126,6 +127,7 @@ namespace FSO.Client
         }
 
         public string CurrentLang { get; set; }
+        public string UILanguage { get; set; }
         public string ClientVersion { get; set; }
         public bool CityShadows { get; set; }
         public int ShadowQuality { get; set; }
