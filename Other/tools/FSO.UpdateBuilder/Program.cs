@@ -511,7 +511,12 @@ namespace FSO.UpdateBuilder
                     var appPath = Path.GetFullPath(Path.Combine(originalClientPath, "FreeSO.app"));
                     var dmgPath = Path.GetFullPath(Path.Combine(workingDirectory, "FreeSO.dmg"));
 
-                    if (Directory.Exists(appPath))
+                    if (Directory.Exists(appPath) && !OperatingSystem.IsMacOS())
+                    {
+                        // sims-online: no create-dmg off macOS, ship the .app in a tar.gz instead
+                        await FolderToTar(client, release, target, versionString, "installer", originalClientPath, crypto);
+                    }
+                    else if (Directory.Exists(appPath))
                     {
                         ExecuteZshScript($"-c \"create-dmg {appPath} --no-code-sign --overwrite --no-version-in-filename && mv FreeSO.dmg {dmgPath}\"");
 

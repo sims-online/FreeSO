@@ -46,7 +46,8 @@ jobs:
       matrix:
         configuration: [Release]
 
-    runs-on: macos-latest
+    # sims-online: cross-compiled on Linux, hosted macOS runners are not available to this account
+    runs-on: ubuntu-latest
 
     steps:
     - name: Checkout
@@ -58,7 +59,20 @@ jobs:
       with:
         dotnet-version: 9.0.x
 
-    - run: dotnet publish TSOClient/FSO.Unix -c Release /p:ContinuousIntegrationBuild=true /p:Deterministic=true /p:EnableSourceLink=false /p:IncludeSourceRevisionInInformationalVersion=false /p:ForceSign=true -r osx-arm64 --self-contained -o Artifacts/Client
+    - name: Install rcodesign (ad-hoc signing on Linux)
+      run: |
+        curl -sSLo rcodesign.tar.gz https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign/0.29.0/apple-codesign-0.29.0-x86_64-unknown-linux-musl.tar.gz
+        echo "dbe85cedd8ee4217b64e9a0e4c2aef92ab8bcaaa41f20bde99781ff02e600002  rcodesign.tar.gz" | sha256sum -c -
+        tar -xzf rcodesign.tar.gz --strip-components=1 -C /usr/local/bin --wildcards '*/rcodesign' || sudo tar -xzf rcodesign.tar.gz --strip-components=1 -C /usr/local/bin --wildcards '*/rcodesign'
+        rm rcodesign.tar.gz
+        rcodesign --version
+
+    - run: dotnet publish TSOClient/FSO.Unix -c Release /p:ContinuousIntegrationBuild=true /p:Deterministic=true /p:EnableSourceLink=false /p:IncludeSourceRevisionInInformationalVersion=false /p:ForceSign=false -r osx-arm64 --self-contained -o Artifacts/Client
+
+    - name: Ad-hoc sign mac executables
+      run: |
+        for f in FreeSO update; do rcodesign sign "Artifacts/Client/FreeSO.app/Contents/MacOS/$f"; done
+        ls -l Artifacts/Client/FreeSO.app/Contents/MacOS | head -20
     - run: dotnet publish TSOClient/FSO.Server.Core -c Release /p:ContinuousIntegrationBuild=true /p:Deterministic=true /p:EnableSourceLink=false /p:IncludeSourceRevisionInInformationalVersion=false -r osx-arm64 --self-contained -o Artifacts/Server
 
     - name: Tar client
@@ -126,7 +140,7 @@ jobs:
 
   create-release:
     needs: [build-win, build-mac, build-linux]
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     permissions:
       contents: write
     environment:
@@ -195,9 +209,8 @@ jobs:
     - name: Untar server (linux)
       run: mkdir tempUpdate/linux-server/ && tar -xzvf tempUpdate/linux-server.tar.gz -C tempUpdate/linux-server/
 
-    - name: Install create-dmg
-      run: |
-        npm install --global create-dmg
+    - name: Install zsh (used by FSO.UpdateBuilder)
+      run: sudo apt-get update -q && sudo apt-get install -y -q zsh
 
     - name: Building Release
       env:
