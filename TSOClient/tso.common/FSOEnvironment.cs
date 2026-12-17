@@ -35,6 +35,11 @@ namespace FSO.Common
         public static float UIZoomFactor = 1f;
         public static float DPIScaleFactor = 1;
         public static bool SoftwareKeyboard = false;
+        /// <summary>
+        /// sims-online: platform text prompt for touch devices (current text, is password, single line,
+        /// callback with new text (null if cancelled) and whether Enter should be pressed after it).
+        /// </summary>
+        public static Action<string, bool, bool, Action<string, bool>> TextInputPrompt;
         public static bool NoSound = false;
         public static int RefreshRate = 60;
 

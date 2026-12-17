@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- sims-online: Android client (MonoGame Android). Game content is packed into Assets/content.zip by build-apk.sh. -->
+  <PropertyGroup>
+    <TargetFramework>net9.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <RootNamespace>FSO.Android</RootNamespace>
+    <AssemblyName>FreeSO</AssemblyName>
+    <ApplicationId>org.simsonline.freeso</ApplicationId>
+    <ApplicationTitle>Sims Online</ApplicationTitle>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.1.0</ApplicationDisplayVersion>
+    <RuntimeIdentifiers>android-arm64</RuntimeIdentifiers>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <!-- the game uses reflection heavily (Ninject, serializers): no trimming, plain JIT -->
+    <PublishTrimmed>false</PublishTrimmed>
+    <AndroidLinkMode>None</AndroidLinkMode>
+    <RunAOTCompilation>false</RunAOTCompilation>
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <AndroidEnableMultiDex>true</AndroidEnableMultiDex>
+    <!-- content.zip is already compressed -->
+    <AndroidStoreUncompressedFileExtensions>.zip</AndroidStoreUncompressedFileExtensions>
+    <NoWarn>$(NoWarn);CA1416;XA4211;NU1608;NU1701</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MonoGame.Framework.Android" Version="3.8.5" />
+    <!-- the shared libraries reference the desktop MonoGame builds; keep their assemblies out of the APK -->
+    <PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.5" ExcludeAssets="all" PrivateAssets="all" />
+    <PackageReference Include="MonoGame.Framework.WindowsDX" Version="3.8.5" ExcludeAssets="all" PrivateAssets="all" />
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.1.11" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\tso.client\FSO.Client.csproj" />
+    <ProjectReference Include="..\tso.common\FSO.Common.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AndroidAsset Include="Assets\content.zip" Condition="Exists('Assets\content.zip')" />
+  </ItemGroup>
+</Project>

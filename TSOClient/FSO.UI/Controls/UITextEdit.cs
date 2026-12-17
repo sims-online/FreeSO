@@ -376,12 +376,22 @@ namespace FSO.Client.UI.Controls
         #region IFocusableUI Members
 
         private string QueuedChange;
+        private bool QueuedEnter;
         public void OnFocusChanged(FocusEvent newFocus)
         {
             if (IsFocused)
             {
                 m_cursorBlink = true;
                 m_cursorBlinkLastTime = GameFacade.LastUpdateState.Time.TotalGameTime.Ticks;
+                if (FSOEnvironment.SoftwareKeyboard && FSOEnvironment.TextInputPrompt != null)
+                {
+                    // sims-online: ask the platform (Android) for text; applied on the game thread in Update.
+                    FSOEnvironment.TextInputPrompt(CurrentText, Password, MaxLines == 1, (str, enter) =>
+                    {
+                        if (str == null) return;
+                        lock (this) { QueuedChange = str; QueuedEnter = enter; }
+                    });
+                }
                 //if (FSOEnvironment.SoftwareKeyboard && FSOEnvironment.SoftwareDepth)
                 //{
                 //    try
@@ -430,6 +440,7 @@ namespace FSO.Client.UI.Controls
                     CurrentText = QueuedChange;
                     QueuedChange = null;
                     if (OnChange != null) OnChange(this);
+                    if (QueuedEnter) { QueuedEnter = false; OnEnterPress?.Invoke(this); }
                 }
             }
             if (FSOEnvironment.SoftwareKeyboard && FSOEnvironment.SoftwareDepth && state.InputManager.GetFocus() == this) state.InputManager.SetFocus(null);

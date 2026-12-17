@@ -40,7 +40,7 @@ namespace FSO.Client
 
         public TSOGame() : base()
         {
-            if (!FSOEnvironment.DirectX)
+            if (!FSOEnvironment.DirectX && !OperatingSystem.IsAndroid()) // sims-online: no SDL on Android
             {
                 NativeWindow.GetDisplayInfo = GetSDLDisplayInfo;
             }
