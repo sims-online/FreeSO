@@ -1,35 +1,35 @@
-1 ^Download The Sims Online^
-2 ^Welcome to FreeSO!
+1 ^Загрузка The Sims Online^
+2 ^Добро пожаловать в FreeSO!
 
-The Sims Online's game files are required to play, but were not found on this computer. You can download and install The Sims Online automatically from archive.org. This requires around 2.8GB of space, though only 1.6 GB will be used at the end of installation.
+Для игры нужны файлы The Sims Online, но на этом компьютере их не нашли. Их можно автоматически скачать с archive.org и установить. Понадобится около 2,8 ГБ места, после установки останется 1,6 ГБ.
 
-If TSO is installed on this computer, copy the path that contains TSOClient into the box below.^
-3 ^Path:^
-4 ^Download URL:^
-5 ^Quit^
-6 ^Download The Sims Online^
+Если TSO уже установлена на этом компьютере, вставьте в поле ниже путь к папке, в которой лежит TSOClient.^
+3 ^Путь:^
+4 ^Ссылка для загрузки:^
+5 ^Выход^
+6 ^Скачать The Sims Online^
 
-7 ^Downloading The Sims Online (1/3)^
-8 ^Extracting The Sims Online (2/3)^
-9 ^Installing The Sims Online (3/3)^
+7 ^Загрузка The Sims Online (1/3)^
+8 ^Распаковка The Sims Online (2/3)^
+9 ^Установка The Sims Online (3/3)^
 10 ^(%s/%s)^
 
-11 ^The Sims Online could not be downloaded. Ensure you have a stable internet connection and try again.^
-12 ^The Sims Online could not be extracted. The downloaded file is likely corrupted - ensure you have a stable internet connection and try again. Exception: %s^
-13 ^The Sims Online could not be installed. Exception: %s^
-14 ^The Sims Online has been successfully installed! The game will now restart.^
-15 ^OK^
+11 ^Не удалось скачать The Sims Online. Проверьте подключение к интернету и попробуйте снова. Если загрузка не идёт, попросите у администратора сервера другую ссылку.^
+12 ^Не удалось распаковать The Sims Online. Скорее всего, скачанный файл повреждён — проверьте подключение к интернету и попробуйте снова. Ошибка: %s^
+13 ^Не удалось установить The Sims Online. Ошибка: %s^
+14 ^The Sims Online установлена! Сейчас игра перезапустится.^
+15 ^ОК^
 
-16 ^Couldn't write to the target directory. If you want to install The Sims Online in a protected directory such as Program Files, you need to run the game as Administrator.^
-17 ^Ran out of disk space. You should free up at least 3GB of disk space before installing The Sims Online, or install to a another drive that has enough free space.^
-18 ^FreeSO has detected that you're short on disk space on the target installation drive (under 3GB). It's likely that it will run out of disk space while installing the game. Are you sure you want to continue?^
-19 ^The Sims Online was detected in the specified folder. Do you want to use this installation for FreeSO?^
-20 ^Update Registry^
-21 ^FreeSO Only^
-22 ^Yes^
-23 ^Redownload^
-24 ^Cancel^
-25 ^The Sims Online Located^
+16 ^Нет прав на запись в эту папку. Чтобы установить The Sims Online в защищённую папку, например Program Files, запустите игру от имени администратора.^
+17 ^Закончилось место на диске. Освободите хотя бы 3 ГБ перед установкой The Sims Online или установите игру на другой диск.^
+18 ^FreeSO обнаружил, что на выбранном диске мало места (меньше 3 ГБ). Скорее всего, место закончится во время установки. Точно продолжить?^
+19 ^В указанной папке найдена The Sims Online. Использовать эту установку для FreeSO?^
+20 ^Обновить реестр^
+21 ^Только для FreeSO^
+22 ^Да^
+23 ^Скачать заново^
+24 ^Отмена^
+25 ^The Sims Online найдена^
 
-26 ^Use Existing Installation^
-27 ^No^
+26 ^Использовать имеющуюся установку^
+27 ^Нет^
