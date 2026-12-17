@@ -1,108 +1,108 @@
-﻿1 ^Roulette^
-2 ^Blackjack^
-3 ^table^
-4 ^%s busts!^
-5 ^%s has blackjack!^
-6 ^%s stands on %d.^
-7 ^%s does not have blackjack.^
-8 ^Insurance^
-9 ^Insured!^
-10 ^Error^
-11 ^Do you want insurance?^
-12 ^Insurance costs half of your bet amount, which is $%d.^
-13 ^If you buy insurance and the dealer has blackjack, you will get your whole bet amount back.^
-14 ^You bought insurance for $%d.^
-15 ^Betting Error^
-16 ^This error message should never appear. Please report this and what you did to get it!^
-17 ^It's not your turn.^
-18 ^You cannot hit on this hand.^
-19 ^You cannot double down on this hand.^
-20 ^You cannot split this hand.^
-21 ^Your bet must be at least $%d.^
-22 ^Your bet cannot be greater than $%d.^
-23 ^You don't have enough money to make that bet.^
-24 ^You don't have enough money to double down.^
-25 ^You don't have enough money to split.^
-26 ^You can observe this round, but you must bet and play on the next one.^
-27 ^You were removed from the table due to inactivity.^
-28 ^The table had to close due to insufficient balance. Perhaps you should let the owner know?^
-29 ^"X Marks the Spot" Payout Table^
-30 ^"'Jackpot' by Lucky LLC" Payout Table^
-31 ^Don't come back until you have more Simoleons.^
-32 ^You can't place another chip onto this stack.^
-33 ^$%d of chips would be over the maximum allowed bet.^
-34 ^That would be over the maximum allowed bet.^
-35 ^An unknown error occured. Your last bet was not accepted.^
-36 ^Call^
-37 ^Fold^
-38 ^You must make an Ante Bet to play. If you beat the dealer, it pays you based on the hand you have (see: Learn To Use...Payouts). But beware: your Call Bet is always 2x your Ante Bet, and you have to call to win your Ante Bet!^
-39 ^Ante Bet^
-40 ^Add $%d to Ante Bet^
-41 ^Add $%d to Side Bet^
-42 ^Side Bet^
-43 ^Optional Side Bets are paid as soon as the first 3 community cards (the flop) are dealt and the payout is based on the 5 card hand you make with the flop and your 2 hole cards. You don't have to call to win your Side Bet, but you must have a Pair of Aces or better to win it!^
-44 ^Clear Ante Bet^
-45 ^Clear Side Bet^
-46 ^Place your bets. Min Ante: $%d^
-47 ^Wait until the next hand to bet.^
-48 ^%s folds, forfeiting their Ante Bet.^
-49 ^%s calls.^
-50 ^Hold 'em Casino^
-51 ^Your Ante Bet must be at least $%d.^
-52 ^Your Ante Bet cannot be greater than $%d.^
-53 ^Your Side Bet cannot be greater than $%d.^
-54 ^You don't have enough money to call. In order to call, you must put down two times your Ante Bet.^
-55 ^Your Ante Bet is not valid.^
-56 ^Your Side Bet is not valid, but your Ante Bet is valid. Proceed with $0 Side Bet?^
-57 ^That is not a valid number! Your bet was reset to $0.^
-58 ^Your turn. It's $%d to call.^
-59 ^Side Bet: $%d for ^
-60 ^Royal Flush^
-61 ^Straight Flush^
-62 ^4 of a kind^
-63 ^Full House^
-64 ^Flush^
-65 ^Straight^
-66 ^3 of a Kind^
-67 ^2 Pair^
-68 ^Kicker^
-69 ^1 Pair^
-70 ^High Card^
-71 ^(Min: $%n Max: $%x)^
-72 ^Dealer did not qualify. You win $%d^
-73 ^Push! You split the pot: ^
-74 ^Dealer wins: ^
-75 ^You win $%d with: ^
-76 ^Before the final 2 community cards are dealt (the turn and the river), you have to CALL. Your Call Bet is always 2x your Ante Bet. After calling, if the dealer qualifies (a Pair of Fours or better) then you win a Call Bet Payout of 1:1 and your Ante Bet is paid based on your hand. You can also FOLD and forfeit your Ante Bet if you don't think your hand will be strong.^
-77 ^5 Card Draw^
-78 ^5 Card Stud^
-79 ^7 Card Draw^
-80 ^7 Card Stud^
-81 ^cards are Wild^
-82 ^Hold^
-83 ^Ante Bet Help^
-84 ^Side Bet Help^
-85 ^Call or Fold Button Help^
-86 ^Video Poker^
-87 ^it's $%d to Call.^
-88 ^You did not win your side bet.^
-89 ^You folded.^
-90 ^Wow. That last round was hot. Too hot. It seems it broke the table. Maybe you should let the owner know?^
-91 ^Ace^
-92 ^King^
-93 ^Queen^
-94 ^Jack^
-95 ^Ten^
-96 ^Nine^
-97 ^Eight^
-98 ^Seven^
-99 ^Six^
-100 ^Five^
-101 ^Four^
-102 ^Three^
-103 ^Two^
-104 ^Clubs^
-105 ^Diamonds^
-106 ^Hearts^
-107 ^Spades^
-108 ^high^
+﻿1 ^Рулетка^
+2 ^Блэкджек^
+3 ^стол^
+4 ^У %s перебор!^
+5 ^У %s блэкджек!^
+6 ^%s остаётся на %d.^
+7 ^У %s нет блэкджека.^
+8 ^Страховка^
+9 ^Застраховано!^
+10 ^Ошибка^
+11 ^Хотите страховку?^
+12 ^Страховка стоит половину ставки: $%d.^
+13 ^Если вы купите страховку, а у дилера блэкджек, вам вернут всю ставку.^
+14 ^Вы купили страховку за $%d.^
+15 ^Ошибка ставки^
+16 ^Этого сообщения не должно быть. Сообщите администрации, что вы сделали, чтобы его получить!^
+17 ^Сейчас не ваш ход.^
+18 ^На этой руке нельзя взять карту.^
+19 ^На этой руке нельзя удвоить.^
+20 ^Эту руку нельзя разделить.^
+21 ^Ставка должна быть не меньше $%d.^
+22 ^Ставка не может быть больше $%d.^
+23 ^Не хватает денег на такую ставку.^
+24 ^Не хватает денег, чтобы удвоить.^
+25 ^Не хватает денег, чтобы разделить.^
+26 ^Этот раунд можно наблюдать, но в следующем нужно ставить и играть.^
+27 ^Вас убрали из-за стола за бездействие.^
+28 ^Стол закрылся: не хватает денег в банке. Может, сообщить владельцу?^
+29 ^Таблица выплат «Крестик на карте»^
+30 ^Таблица выплат «Джекпот от Lucky LLC»^
+31 ^Не возвращайтесь, пока не разживётесь симолеонами.^
+32 ^На эту стопку больше фишек не поставить.^
+33 ^Фишки на $%d превысят максимальную ставку.^
+34 ^Это превысит максимальную ставку.^
+35 ^Неизвестная ошибка. Последняя ставка не принята.^
+36 ^Колл^
+37 ^Пас^
+38 ^Чтобы играть, сделайте ставку анте. Если обыграете дилера, выплата зависит от вашей комбинации (см. «Как играть... Выплаты»). Но учтите: ставка колл всегда вдвое больше анте, и чтобы выиграть анте, нужно сделать колл!^
+39 ^Анте^
+40 ^Добавить $%d к анте^
+41 ^Добавить $%d к доп. ставке^
+42 ^Доп. ставка^
+43 ^Необязательная доп. ставка выплачивается сразу после первых 3 общих карт (флопа) — по комбинации из 5 карт, которую дают флоп и ваши 2 карты. Для выигрыша доп. ставки колл не нужен, но нужна пара тузов или лучше!^
+44 ^Убрать анте^
+45 ^Убрать доп. ставку^
+46 ^Делайте ставки. Мин. анте: $%d^
+47 ^Ставьте в следующей раздаче.^
+48 ^%s пасует и теряет анте.^
+49 ^%s делает колл.^
+50 ^Казино-холдем^
+51 ^Анте должна быть не меньше $%d.^
+52 ^Анте не может быть больше $%d.^
+53 ^Доп. ставка не может быть больше $%d.^
+54 ^Не хватает денег на колл. Для колла нужно поставить две анте.^
+55 ^Недопустимая анте.^
+56 ^Доп. ставка недопустима, но анте в порядке. Продолжить с доп. ставкой $0?^
+57 ^Это не число! Ставка сброшена до $0.^
+58 ^Ваш ход. Колл — $%d.^
+59 ^Доп. ставка: $%d за ^
+60 ^Роял-флеш^
+61 ^Стрит-флеш^
+62 ^Каре^
+63 ^Фулл-хаус^
+64 ^Флеш^
+65 ^Стрит^
+66 ^Тройка^
+67 ^Две пары^
+68 ^Кикер^
+69 ^Пара^
+70 ^Старшая карта^
+71 ^(Мин.: $%n Макс.: $%x)^
+72 ^Дилер не прошёл. Вы выиграли $%d^
+73 ^Ничья! Банк делится: ^
+74 ^Дилер выиграл: ^
+75 ^Вы выиграли $%d с комбинацией: ^
+76 ^Перед последними 2 общими картами (тёрн и ривер) нужно сделать КОЛЛ. Ставка колл всегда вдвое больше анте. Если после колла дилер проходит (пара четвёрок или лучше), колл выплачивается 1 к 1, а анте — по вашей комбинации. Можно и ПАСОВАТЬ, потеряв анте, если не верите в свою руку.^
+77 ^5-карточный дро^
+78 ^5-карточный стад^
+79 ^7-карточный дро^
+80 ^7-карточный стад^
+81 ^— джокеры^
+82 ^Оставить^
+83 ^Помощь: анте^
+84 ^Помощь: доп. ставка^
+85 ^Помощь: колл и пас^
+86 ^Видеопокер^
+87 ^колл — $%d.^
+88 ^Доп. ставка не сыграла.^
+89 ^Вы спасовали.^
+90 ^Ух, последний раунд был жарким. Слишком жарким — похоже, стол сломался. Может, сообщить владельцу?^
+91 ^Туз^
+92 ^Король^
+93 ^Дама^
+94 ^Валет^
+95 ^Десятка^
+96 ^Девятка^
+97 ^Восьмёрка^
+98 ^Семёрка^
+99 ^Шестёрка^
+100 ^Пятёрка^
+101 ^Четвёрка^
+102 ^Тройка^
+103 ^Двойка^
+104 ^Трефы^
+105 ^Бубны^
+106 ^Червы^
+107 ^Пики^
+108 ^старшая^

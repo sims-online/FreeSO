@@ -1,43 +1,43 @@
-1 ^Edit City^
+1 ^Редактировать город^
 
-2 ^Elevation^
-3 ^Terrain Type^
-4 ^Roads^
-5 ^Trees^
+2 ^Высота^
+3 ^Тип местности^
+4 ^Дороги^
+5 ^Деревья^
 
-6 ^Undo^
-7 ^Redo^
-8 ^Update City Thumbnail^
-9 ^Lock Lot Terrain^
-10 ^Brush Size^
-11 ^Intensity^
-12 ^Spray Brush^
-13 ^Invert brush (or hold ctrl)^
-14 ^(inverted)^
-15 ^Close^
-16 ^City Editor^
-17 ^Click and drag to draw roads.^
-18 ^Unlock Lot Terrain^
-19 ^Close^
+6 ^Отменить^
+7 ^Повторить^
+8 ^Обновить миниатюру города^
+9 ^Закрепить рельеф участков^
+10 ^Размер кисти^
+11 ^Сила^
+12 ^Распылитель^
+13 ^Инвертировать кисть (или держите Ctrl)^
+14 ^(инверсия)^
+15 ^Закрыть^
+16 ^Редактор города^
+17 ^Щёлкните и тяните, чтобы рисовать дороги.^
+18 ^Открепить рельеф участков^
+19 ^Закрыть^
 
-20 ^Auto Terrain Type^
-21 ^Flatten^
-22 ^Natural Edge^
+20 ^Тип местности: авто^
+21 ^Выровнять^
+22 ^Естественный край^
 
-30 ^Grass^
-31 ^Water^
-32 ^Rock^
-33 ^Snow^
-34 ^Sand^
+30 ^Трава^
+31 ^Вода^
+32 ^Камень^
+33 ^Снег^
+34 ^Песок^
 
-40 ^Heavy Forest^
-41 ^Light Forest^
-42 ^Cacti^
-43 ^Palm^
+40 ^Густой лес^
+41 ^Редкий лес^
+42 ^Кактусы^
+43 ^Пальмы^
 
-50 ^Modified by %s^
-51 ^Rename City^
-52 ^Please enter a new name for the city. This name can be changed by anyone with access to the City Editor, at any time.^
-53 ^Can't modify open lots or out of bounds tiles.^
-54 ^Cannot undo as terrain around open lots would be changed.^
-55 ^Can't modify lot terrain when it's locked.^
+50 ^Изменил: %s^
+51 ^Переименовать город^
+52 ^Введите новое название города. Его в любой момент может сменить любой, у кого есть доступ к редактору города.^
+53 ^Нельзя менять открытые участки и клетки за границей карты.^
+54 ^Нельзя отменить: изменится рельеф вокруг открытых участков.^
+55 ^Нельзя менять рельеф участка, пока он закреплён.^

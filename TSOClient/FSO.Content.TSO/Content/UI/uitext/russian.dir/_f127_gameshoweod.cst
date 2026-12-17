@@ -1,43 +1,43 @@
-﻿1 ^Question Value^
-2 ^Player Score^
-3 ^Options^
-4 ^Disabled^
-5 ^Enabled^
-6 ^PLAYER BUZZERS^
-7 ^Allow?^
-8 ^Find new player^
-9 ^Correct^
-10 ^Incorrect^
-11 ^Player Score^
-12 ^MORE OPTIONS^
-13 ^Set Answer Time^
-14 ^Seconds to answer^
-15 ^Set Buzzer Time^
-16 ^Seconds to buzz^
-17 ^Deduct Points on Wrong Answer^
-18 ^Allow Negative Points^
-19 ^Disable Buzzer on Wrong Answer^
-20 ^Enable All Buzzers on Right Answer^
-21 ^Go back^
-22 ^You did not buzz first^
-23 ^You buzzed first!^
-24 ^Waiting for host^
-25 ^Buzzer ready^
-26 ^You answered correctly!!^
-27 ^You answered incorrectly^
-28 ^Another player^
-29 ^%s answered correctly!^
-30 ^%s answered incorrectly^
-31 ^There are no other available contestants.^
-32 ^You can't change this setting until you disable the master buzzer.^
-33 ^This option cannot be set lower than %d.^
-34 ^This option cannot be set higher than %d.^
-35 ^Declare Winner^
-36 ^%s is the winner!^
-37 ^Error^
-38 ^The timer has expired!^
-39 ^%s buzzed first!^
-40 ^Whom would you like to declare the winner?^
-41 ^Declare %s as the winner?^
-42 ^Please wait...^
-43 ^You must judge the buzzed player first.^
+﻿1 ^Цена вопроса^
+2 ^Очки игрока^
+3 ^Настройки^
+4 ^Выкл.^
+5 ^Вкл.^
+6 ^КНОПКИ ИГРОКОВ^
+7 ^Разрешить?^
+8 ^Найти нового игрока^
+9 ^Верно^
+10 ^Неверно^
+11 ^Очки игрока^
+12 ^ЕЩЁ НАСТРОЙКИ^
+13 ^Время на ответ^
+14 ^Секунд на ответ^
+15 ^Время на нажатие^
+16 ^Секунд на нажатие^
+17 ^Снимать очки за неверный ответ^
+18 ^Разрешить минус^
+19 ^Блокировать кнопку при неверном ответе^
+20 ^Включать все кнопки при верном ответе^
+21 ^Назад^
+22 ^Вы нажали не первым^
+23 ^Вы нажали первым!^
+24 ^Ждём ведущего^
+25 ^Кнопка готова^
+26 ^Верный ответ!!^
+27 ^Неверный ответ^
+28 ^Другой игрок^
+29 ^%s ответил верно!^
+30 ^%s ответил неверно^
+31 ^Других участников нет.^
+32 ^Эту настройку нельзя менять, пока не выключена главная кнопка.^
+33 ^Значение не может быть меньше %d.^
+34 ^Значение не может быть больше %d.^
+35 ^Объявить победителя^
+36 ^%s побеждает!^
+37 ^Ошибка^
+38 ^Время вышло!^
+39 ^%s нажал первым!^
+40 ^Кого объявить победителем?^
+41 ^Объявить победителем %s?^
+42 ^Подождите...^
+43 ^Сначала оцените ответ игрока, нажавшего первым.^
