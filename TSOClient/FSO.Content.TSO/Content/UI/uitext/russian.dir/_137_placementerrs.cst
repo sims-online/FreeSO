@@ -1,0 +1,154 @@
+kPErrLocationOutOfBounds
+^Вне границ участка^
+
+kPErrLevelOutOfBounds
+^Недопустимый этаж^
+
+kPErrMustBeAtTileCenter
+^Нужно ставить в центр клетки^
+
+kPErrMustBeInCorner
+^Нужно ставить в угол^
+
+kPErrCantBeInCorner
+^Нельзя ставить в угол^
+
+kPErrMustBeAgainstWall
+^Нужно ставить к стене^
+
+kPErrCantBeThroughWall
+^Не должно пересекать стену^
+
+kPErrMustBeOnUpstairsFloorHole
+^Нужно ставить над проёмом в полу^
+
+kPErrMustBeOutside
+^Нужно ставить на улице^
+
+kPErrMustBeInside
+^Нужно ставить в помещении^
+
+kPErrCantIntersectOtherObjects
+^Не должно пересекать другие объекты^
+
+kPErrMustBeOnGround
+^Нужна отдельная клетка на земле^
+
+kPErrCantFindSlot
+^Некуда поставить^
+
+kPErrCantSupportWeight
+^Не выдержит вес^
+
+kPErrCantSupportSize
+^Не подходит по размеру^
+
+kPErrCantPlaceOnTop
+^Нельзя ставить сверху^
+
+kPErrCantPlaceOnSlope
+^Нельзя ставить на склон^
+
+kPErrCantPlaceInAir
+^Нужно ставить на пол второго этажа^
+
+kPErrNotAllowedOnFloor
+^Нужно ставить на землю^
+
+kPErrNotAllowedOnTerrain
+^Нужно ставить на пол^
+
+kPErrCantAfford
+^Недостаточно денег^
+
+kPErrMustBeAgainstUnusedWall
+^Нужно ставить к свободной стене^
+
+kPErrMustBeOnDiagonal
+^Нужно ставить по диагонали^
+
+kPErrHeightNotAllowed
+^Нужно ставить на стол или поверхность^
+
+kPErrInsufficientFunds
+^Недостаточно денег^
+
+kPErrSpecialShowMoneyError
+^User should never see this message^
+
+kPErrHasWater
+^Больше воды добавить нельзя^
+
+kPErrNoWater
+^Нет воды для удаления^
+
+kPErrCantPlaceOnWater
+^Нельзя ставить на воду^
+
+kPErrMustPlaceOnWater
+^Нужно ставить на воду^
+
+kPErrMustPlaceOnPool
+^Нужно ставить на клетку бассейна^
+
+kPErrMustBeOnFirstLevel
+^Нужно ставить на первом этаже^
+
+// wall-specific
+kPErr2ndFloorNeedsSupport,
+^Стене второго этажа нужна опора на первом^
+
+kPErrMustRemoveObjectsOnWall,
+^Сначала уберите объекты со стены^
+
+// wallpaper-specific
+kMustBeAgainst2ndFloorWall
+^Нужно на стену второго этажа^
+
+kPErrCannotDeleteObject
+^Нельзя удалить объект, который используется^
+
+kPErrObjectNotOwnedByYou
+^Это не ваше!^
+
+kPErrCounterHeight
+^Нужно ставить на столешницу^
+
+kPErrCantBePickedup
+^Нельзя поднять^
+
+kPErrInUse
+^Нельзя выбрать объект, который используется^
+
+kPErrCantBePickedupOutOfBounds
+^Нельзя поднять: вне границ участка^
+
+kPErrCantEffectFirstLevelFromSecondLevel
+^Нельзя менять первый этаж со второго^
+
+kPErrCantPlaceInAirOtherLevel
+^Нужно соединить со вторым этажом^
+
+kPErrNotAllowedOnFloorOtherLevel
+^Не должно пересекать объект второго этажа^
+
+kPErrCannotPlaceComputerOnEndTable,
+^Нельзя ставить на тумбочку^
+
+kPErrCannotDeletePoolWhilePeopleAreInIt
+^Нельзя удалить бассейн, пока в нём симы^
+
+kPErrMustRemoveLadderOrDivingBoardBeforeDeletingPool
+^Сначала уберите лестницу или трамплин^
+
+kPErrCannotWallpaperFence
+^Нельзя клеить обои на забор^
+
+kPErrMustHaveMoreSpaceFromCeiling
+^Слишком близко к потолку^
+
+kPErrTooManyObjectsOnTheLot
+^Превышен лимит объектов на участке^
+
+kpErrCantPlaceOnForSaleObject
+^Нельзя ставить на объект, который продаётся^
