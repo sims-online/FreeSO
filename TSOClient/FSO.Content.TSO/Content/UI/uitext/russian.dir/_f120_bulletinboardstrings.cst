@@ -1,54 +1,54 @@
 ﻿//the bulletin board dialog and associated text.
-1 ^%s Bulletin Board^
+1 ^Доска объявлений: %s^
 
-2 ^Mayor Posts^
-3 ^The latest news endorsed by your neighborhood’s elected mayor!^
+2 ^Записи мэра^
+3 ^Свежие новости от избранного мэра района!^
 
-4 ^System Messages^
-5 ^The latest in elections and resident achievements!^
+4 ^Системные сообщения^
+5 ^Новости о выборах и достижениях жителей!^
 
-6 ^Community Posts^
-7 ^Events and news from residents around the neighborhood!^
+6 ^Записи жителей^
+7 ^События и новости от жителей района!^
 
-8 ^Page %s^
-9 ^Next Page^
-10 ^Previous Page^
-11 ^Click to view the full post.^
+8 ^Страница %s^
+9 ^Следующая страница^
+10 ^Предыдущая страница^
+11 ^Нажмите, чтобы прочитать запись целиком.^
 
-12 ^POST^
-13 ^Back^
-14 ^Promote^
+12 ^ОПУБЛИКОВАТЬ^
+13 ^Назад^
+14 ^Продвинуть^
 
-15 ^Return to the Bulletin Board^
-16 ^Promote this post to the Mayor section^
-17 ^Promoted by the Mayor^
-18 ^Write a post^
+15 ^Вернуться к доске объявлений^
+16 ^Перенести запись в раздел мэра^
+17 ^Продвинуто мэром^
+18 ^Написать запись^
 
-19 ^If you exit now, you will lose the post you've started writing. Is that OK?^
-20 ^Promoting a post will make it appear in the Mayor section rather than the Community section. This is useful if you want to promote an event hosted by the resident in the area - the post will be given a larger post summary and appear at the top. If it's the latest post in the Mayor section, the linked lot will also be clickable directly from the summary view! Note that this action cannot be reversed, so choose your promotions wisely!^
-21 ^If you delete this post, it will be gone for good. Are you sure you want to delete this post?^
-22 ^(because you're a moderator) Do you want to ban the user that post this message from neighborhood gameplay?^
+19 ^Если выйти сейчас, начатая запись пропадёт. Выйти?^
+20 ^Продвинутая запись появится в разделе мэра, а не жителей. Это удобно, чтобы прорекламировать событие, которое устраивает житель района: у записи будет крупное превью, и она окажется наверху. Если это последняя запись в разделе мэра, привязанный участок можно будет открыть прямо из превью! Отменить продвижение нельзя, так что выбирайте с умом!^
+21 ^Если удалить запись, она пропадёт навсегда. Точно удалить?^
+22 ^(вы модератор) Отстранить автора этой записи от жизни района?^
 
-23 ^<enter title>^
-24 ^Community Post^
-25 ^System Post^
-26 ^Mayor Post^
-27 ^Promoted Post^
+23 ^<введите заголовок>^
+24 ^Запись жителя^
+25 ^Системная запись^
+26 ^Запись мэра^
+27 ^Продвинутая запись^
 
-28 ^No linked property.^
-29 ^Click to link a property to this post.^
+28 ^Участок не привязан.^
+29 ^Нажмите, чтобы привязать к записи участок.^
 
-30 ^Property Search^
-31 ^Search for a property to link to this post. By clicking OK without selecting a property, you will clear your current selected property.^
-32 ^<no selected property>^
+30 ^Поиск участка^
+31 ^Найдите участок, чтобы привязать его к записи. Если нажать ОК, ничего не выбрав, текущий выбор будет сброшен.^
+32 ^<участок не выбран>^
 
-33 ^Ready to Post?^
-34 ^Are you ready to send your post? Please make sure you are following the rules at http://freeso.org/nhoodrules/, the most important of which being no harassment and no spamming. Note that you cannot edit a bulletin post - and after it is made you will only be able to make another a few days later!^
-35 ^Delete^
+33 ^Опубликовать?^
+34 ^Отправить запись? Соблюдайте правила сервера, главные из них — никаких оскорблений и спама. Учтите, что запись нельзя отредактировать, а следующую можно будет опубликовать только через несколько дней!^
+35 ^Удалить^
 
-36 ^See Bulletin Dialog.^
+36 ^См. доску объявлений.^
 
-37 ^Your message has been posted!^
-38 ^(No Posts)^
-39 ^This section of the bulletin board does not have any posts yet.^
-40 ^Select a Property.^
+37 ^Запись опубликована!^
+38 ^(Нет записей)^
+39 ^В этом разделе доски пока нет записей.^
+40 ^Выберите участок.^

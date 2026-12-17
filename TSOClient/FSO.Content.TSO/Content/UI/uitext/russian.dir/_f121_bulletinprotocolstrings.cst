@@ -1,20 +1,20 @@
-﻿1 ^Error^
-2 ^An unknown error has occured. This has been logged on the server, so you should probably report the issue and what you were requesting so we can look into it.^
+﻿1 ^Ошибка^
+2 ^Произошла неизвестная ошибка. Она записана в журнал сервера — сообщите администрации, что вы пытались сделать, чтобы мы разобрались.^
 
-3 ^Your message has been posted! Note that you cannot post again for %s day(s).^
+3 ^Запись опубликована! Следующую можно будет опубликовать через %s дн.^
 
-4 ^You do not live in this neighborhood, so you cannot post to its bulletin board. Maybe a move is in order?^
-5 ^You are not allowed to post a message on this bulletin board.^
-6 ^The lot you have specified could not be found. Perhaps it was deleted or moved some time between you selecting it and now.^
-7 ^The message you have sent is invalid. Please make sure it is not empty and is less than the given character limit.^
-8 ^The title you have sent is invalid. Please make sure it is not empty and is less than the given character limit.^
-9 ^SEND_FAIL_GAMEPLAY_BAN^
-10 ^You're posting messages too quickly! The limit for normal residents is %s day(s), and %s day(s) for the mayor.^
-11 ^We appreciate the enthusiasm, but only sims who have been in a neighborhood for at least a week can post to its bulletin board.^
-12 ^Couldn't find the given message. Perhaps it was deleted?^
-13 ^You cannot perform this action because you are not the Mayor of this neighborhood. Perhaps the Mayorship recently passed to someone else?^
-14 ^You cannot delete this post - it doesn't belong to you. Nice try though.^
-15 ^Calm down! This post has already been promoted to the Mayor section, you don't need to do it again.^
-16 ^You are not allowed to perform this action.^
+4 ^Вы не живёте в этом районе, поэтому не можете писать на его доске. Может, пора переехать?^
+5 ^Вам нельзя публиковать записи на этой доске.^
+6 ^Указанный участок не найден. Возможно, его удалили или переместили, пока вы его выбирали.^
+7 ^Недопустимый текст. Он не должен быть пустым или длиннее допустимого.^
+8 ^Недопустимый заголовок. Он не должен быть пустым или длиннее допустимого.^
+9 ^Вы отстранены от жизни района.^
+10 ^Вы публикуете записи слишком часто! Жителям можно раз в %s дн., мэру — раз в %s дн.^
+11 ^Ценим энтузиазм, но писать на доске могут только симы, прожившие в районе хотя бы неделю.^
+12 ^Запись не найдена. Возможно, её удалили?^
+13 ^Вы не можете это сделать: вы не мэр этого района. Возможно, пост мэра недавно перешёл к кому-то другому?^
+14 ^Нельзя удалить чужую запись. Хорошая попытка.^
+15 ^Спокойно! Эта запись уже в разделе мэра, повторно продвигать не нужно.^
+16 ^Вам нельзя это делать.^
 
-16 ^You are not allowed to perform this action.^
+16 ^Вам нельзя это делать.^
