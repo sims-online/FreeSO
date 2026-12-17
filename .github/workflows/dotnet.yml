@@ -42,6 +42,8 @@ jobs:
         path: Artifacts/Server
 
   build-mac:
+    # sims-online: macOS runners are often unavailable for this account; re-enable when needed
+    if: false
     strategy:
       matrix:
         configuration: [Release]
@@ -125,8 +127,8 @@ jobs:
         archive: false
 
   create-release:
-    needs: [build-win, build-mac, build-linux]
-    runs-on: macos-latest
+    needs: [build-win, build-linux]
+    runs-on: ubuntu-latest
     permissions:
       contents: write
     environment:
@@ -159,18 +161,6 @@ jobs:
         name: FreeSOServer
         path: tempUpdate/windows-server
 
-    - name: Download Client (mac)
-      uses: actions/download-artifact@v8
-      with:
-        name: mac.tar.gz
-        path: tempUpdate
-
-    - name: Download Server (mac)
-      uses: actions/download-artifact@v8
-      with:
-        name: mac-server.tar.gz
-        path: tempUpdate
-
     - name: Download Client (linux)
       uses: actions/download-artifact@v8
       with:
@@ -183,21 +173,11 @@ jobs:
         name: linux-server.tar.gz
         path: tempUpdate
 
-    - name: Untar client (mac)
-      run: mkdir tempUpdate/mac/ && tar -xzvf tempUpdate/mac.tar.gz -C tempUpdate/mac/
-
-    - name: Untar server (mac)
-      run: mkdir tempUpdate/mac-server/ && tar -xzvf tempUpdate/mac-server.tar.gz -C tempUpdate/mac-server/
-
     - name: Untar client (linux)
       run: mkdir tempUpdate/linux/ && tar -xzvf tempUpdate/linux.tar.gz -C tempUpdate/linux/
 
     - name: Untar server (linux)
       run: mkdir tempUpdate/linux-server/ && tar -xzvf tempUpdate/linux-server.tar.gz -C tempUpdate/linux-server/
-
-    - name: Install create-dmg
-      run: |
-        npm install --global create-dmg
 
     - name: Building Release
       env:
@@ -206,7 +186,7 @@ jobs:
         FSO_UPDATE_CHANNEL_URL: ${{ vars.FSO_UPDATE_CHANNEL_URL }}
         FSO_UPDATE_PUBLIC_KEY: ${{ secrets.FSO_UPDATE_PUBLIC_KEY }}
         FSO_UPDATE_PRIVATE_KEY: ${{ secrets.FSO_UPDATE_PRIVATE_KEY }}
-        FSO_UPDATE_TARGETS: "windows,mac,linux"
+        FSO_UPDATE_TARGETS: "windows,linux"
         FSO_UPDATE_RELEASE_CHANNEL: "Sims Online"
         FSO_UPDATE_PRERELEASE_CHANNEL: "Sims Online Beta"
         FSO_UPDATE_INITIAL_VERSION: "v1.1.0"
@@ -258,7 +238,7 @@ jobs:
         FSO_UPDATE_CHANNEL_URL: ${{ vars.FSO_UPDATE_CHANNEL_URL }}
         FSO_UPDATE_PUBLIC_KEY: ${{ secrets.FSO_UPDATE_PUBLIC_KEY }}
         FSO_UPDATE_PRIVATE_KEY: ${{ secrets.FSO_UPDATE_PRIVATE_KEY }}
-        FSO_UPDATE_TARGETS: "windows,mac,linux"
+        FSO_UPDATE_TARGETS: "windows,linux"
         FSO_UPDATE_RELEASE_CHANNEL: "Sims Online"
         FSO_UPDATE_PRERELEASE_CHANNEL: "Sims Online Beta"
         FSO_UPDATE_INITIAL_VERSION: "v1.1.0"
