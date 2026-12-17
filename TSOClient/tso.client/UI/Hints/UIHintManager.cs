@@ -37,7 +37,7 @@ namespace FSO.Client.UI.Hints
                 //hint read list missing or couldn't parse
             }
 
-            var langdir = GlobalSettings.Default.CurrentLang.ToLowerInvariant() + ".dir";
+            var langdir = (GlobalSettings.Default.UILanguage ?? GlobalSettings.Default.CurrentLang).ToLowerInvariant() + ".dir";
             HintDir = "Content/UI/hints/"+langdir+"/";
             if (!Directory.Exists(HintDir))
             {

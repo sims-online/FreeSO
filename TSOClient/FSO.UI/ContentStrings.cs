@@ -19,7 +19,7 @@ namespace FSO.Client.GameContent
         public ContentStrings()
         {
             StringTable = new Dictionary<string, Dictionary<string, Dictionary<string, string>>>();
-            var langdir = GlobalSettings.Default.CurrentLang.ToLowerInvariant() + ".dir";
+            var langdir = (GlobalSettings.Default.UILanguage ?? GlobalSettings.Default.CurrentLang).ToLowerInvariant() + ".dir";
 
             if (TS1)
             {

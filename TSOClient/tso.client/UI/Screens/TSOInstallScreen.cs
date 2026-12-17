@@ -11,7 +11,7 @@ namespace FSO.Client.UI.Screens
 {
     internal class UITSOInstallSettingsDialog : UIDialog
     {
-        private static readonly string TSO_DOWNLOAD_URL = "https://freeso.org/redirect/TheSimsOnline"; //"https://archive.org/download/TheSimsOnline_201802/TSO.zip";
+        private static readonly string TSO_DOWNLOAD_URL = "http://archive.org/download/TheSimsOnline_201802/TSO.zip"; // sims-online: HTTPS to archive.org (and the freeso.org redirect to it) hangs from Russia; plain HTTP redirects to a node that works //"https://archive.org/download/TheSimsOnline_201802/TSO.zip";
 
         private UIVBoxContainer RootBox;
         private UILabel DescriptionLabel;

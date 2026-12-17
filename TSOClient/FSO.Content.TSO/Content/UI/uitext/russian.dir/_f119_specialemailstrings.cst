@@ -1,0 +1,5 @@
+﻿// buttons that appear in emails with special types. see MessageSpecialType in MessageItem.cs
+1 ^Выдвинуть кандидата^
+2 ^Проголосовать^
+3 ^Баллотироваться в мэры^
+4 ^Выбрать район для бесплатного голоса^
