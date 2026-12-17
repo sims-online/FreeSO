@@ -1,0 +1,13 @@
+﻿1 ^FreeSO^
+2 ^Feature Disabled^
+3 ^This feature has not been implemented yet!^
+4 ^Reconnecting to City Server... (%s/10)^
+5 ^Reconnecting to Lot Server... (%s/10)^
+6 ^3D Meshes Generating... (%s in queue)^
+7 ^Direct Control (F10)^
+8 ^Downloading City Data...^
+9 ^Downloaded City Data! Finishing up...^
+10 ^Overall Progress^
+11 ^Current Task^
+12 ^Downloading 3D Meshes... (%s%)^
+13 ^Toggle Isometric View (F12)^
