@@ -23,14 +23,14 @@ namespace FSO.Client.UI.Screens
         /// At least 3 characters
         /// No more than 24 characters
         /// </summary>
-        private static Regex NAME_VALIDATION = new Regex("^([a-zA-Z]){1}([a-zA-Z ]){2,23}$");
+        private static Regex NAME_VALIDATION = new Regex("^([a-zA-Z\\u0401\\u0410-\\u044F\\u0451]){1}([a-zA-Z\\u0401\\u0410-\\u044F\\u0451 ]){2,23}$"); // sims-online: allow Cyrillic
 
         /// <summary>
         /// Only printable ascii characters
         /// Minimum 0 characters
         /// Maximum 499 characters
         /// </summary>
-        private static Regex DESC_VALIDATION = new Regex("^([a-zA-Z0-9\\s\\x20-\\x7F]){0,499}$");
+        private static Regex DESC_VALIDATION = new Regex("^([a-zA-Z0-9\\s\\x20-\\x7F\\u0401\\u0410-\\u044F\\u0451\\u00AB\\u00BB\\u2013\\u2014\\u2026\\u2116]){0,499}$"); // sims-online: allow Cyrillic
 
         /** UI created by script **/
         public Texture2D BackgroundImage { get; set; }
