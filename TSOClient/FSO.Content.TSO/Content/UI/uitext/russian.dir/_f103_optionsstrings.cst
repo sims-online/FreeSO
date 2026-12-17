@@ -1,56 +1,56 @@
-﻿1 ^Surrounding Lots^
-2 ^City Shadows^
-3 ^FSO Lighting^
-4 ^Shadow Detail^
-5 ^Force Z-Order^
-6 ^2D Transitions^	
-7 ^Object Shadows^
+﻿1 ^Соседние участки^
+2 ^Тени в городе^
+3 ^Освещение FSO^
+4 ^Детализация теней^
+5 ^Принудительный Z-порядок^
+6 ^2D-переходы^	
+7 ^Тени объектов^
 
-8 ^No surrounding lots. Gray void is drawn outside the lot.^
-9 ^Empty surrounding lots. (just ground and trees)^
-10 ^Full surrounding lots. (architecture, outdoor objects)^
+8 ^Без соседних участков. Вокруг участка серая пустота.^
+9 ^Пустые соседние участки (только земля и деревья).^
+10 ^Полные соседние участки (постройки и уличные объекты).^
 
-11 ^3D Shadows^
-12 ^City Skybox^
+11 ^3D-тени^
+12 ^Небо над городом^
 
-13 ^Adjust DPI Scaling^
-14 ^Switch to 3D Mode^
-15 ^Switch to 2D Mode^
+13 ^Масштабирование DPI^
+14 ^Перейти в 3D-режим^
+15 ^Перейти в 2D-режим^
 
-16 ^Advanced Lighting:^
-17 ^Off/FSO/+Walls/+Objs^
-18 ^Directional Lighting^
+16 ^Расширенное освещение:^
+17 ^Выкл/FSO/+Стены/+Объекты^
+18 ^Направленный свет^
 
-19 ^Toggle Settings:^
-20 ^Weather^
-21 ^Graphics Options^
-22 ^Detail:^
+19 ^Переключатели:^
+20 ^Погода^
+21 ^Настройки графики^
+22 ^Детализация:^
 
-23 ^Texture Compression^
-24 ^Enables DXT5 Texture Compression for walls, floors and objects. Sprites take up 1/4 of the VRAM at the cost of visual quality. Useful for avoiding crashes on Intel HD Graphics or old GPUs.^
-25 ^This option will not take full effect until you restart the game!^
+23 ^Сжатие текстур^
+24 ^Включает сжатие текстур DXT5 для стен, пола и объектов. Спрайты занимают в 4 раза меньше видеопамяти, но картинка хуже. Помогает избежать вылетов на Intel HD Graphics и старых видеокартах.^
+25 ^Эта настройка полностью заработает только после перезапуска игры!^
 
-26 ^Complex Shaders^
-27 ^Enables several complex effects for high end GPUs.
-- Parallax+Normal mapping for Roofs and Grass
-- Any future complex shaders added to the game^
+26 ^Сложные шейдеры^
+27 ^Включает несколько сложных эффектов для мощных видеокарт.
+- Parallax- и normal-маппинг для крыш и травы
+- Другие сложные шейдеры, которые появятся в будущем^
 
-28 ^Strict 2D Mode^
-29 ^The same as the original game. The game is always rendered with 2D sprites from the 4 fixed cameras.^
-30 ^2D Hybrid^
-31 ^Renders using isometric sprites normally, with rotation transitions that use 3D models. Uses considerably more VRAM, and allows free switching to 3D mode.^
-32 ^3D Hybrid^
-33 ^Always renders using 3D models but from an isometric point of view. Allows sharp graphics when zooming in, allows free switch to 3D, but not recommended without many remeshes.^
-34 ^3D Mode^
-35 ^Uses generated and user created 3D models to render the game in full 3D with free camera control, similar to later games. Free switching to 2D/3D hybrid.^
+28 ^Строгий 2D-режим^
+29 ^Как в оригинальной игре. Картинка всегда рисуется 2D-спрайтами с 4 фиксированных камер.^
+30 ^Гибридный 2D^
+31 ^Обычно рисует изометрическими спрайтами, но при повороте камеры использует 3D-модели. Требует заметно больше видеопамяти, позволяет свободно переключаться в 3D.^
+32 ^Гибридный 3D^
+33 ^Всегда рисует 3D-модели, но в изометрии. Картинка остаётся чёткой при приближении, можно свободно переключаться в 3D, но без большого числа новых моделей не рекомендуется.^
+34 ^3D-режим^
+35 ^Рисует игру в полном 3D со свободной камерой, как в более поздних играх, с помощью сгенерированных и созданных игроками 3D-моделей. Можно свободно переключаться в гибридный 2D/3D.^
 
-36 ^Restart Required^
-37 ^3D-only resources will still be loaded until you restart the game, so memory usage may be higher than usual. If you are switching to 2D often, it is suggested to use 2D Hybrid without transitions.^
-38 ^Graphical quality will be diminished ingame when switching from strict 2D to 3D, as mipmaps are not loaded. Please restart the game to correct any issues.^
+36 ^Требуется перезапуск^
+37 ^Ресурсы для 3D останутся загруженными до перезапуска игры, поэтому памяти может уходить больше обычного. Если часто переключаетесь в 2D, лучше использовать гибридный 2D без переходов.^
+38 ^При переходе из строгого 2D в 3D качество картинки будет хуже, потому что не загружены MIP-текстуры. Перезапустите игру, чтобы это исправить.^
 
-39 ^Graphics Modes:^
-40 ^3D and the hybrid graphics modes can be toggled while the game is running, useful if you want to quickly snap a picture in 3D. Press F12 or click this button to switch modes. Switching modes at runtime can use more VRAM - so if you have trouble, enable texture compression.^
+39 ^Режимы графики:^
+40 ^3D и гибридные режимы можно переключать прямо во время игры — например, чтобы быстро сделать снимок в 3D. Нажмите F12 или эту кнопку. Переключение во время игры может занимать больше видеопамяти — если будут проблемы, включите сжатие текстур.^
 
-41 ^Switch to 3D Mode^
-42 ^Switch to Hybrid 2D^
-43 ^Auto^
+41 ^Перейти в 3D-режим^
+42 ^Перейти в гибридный 2D^
+43 ^Авто^
