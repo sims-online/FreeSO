@@ -1,10 +1,10 @@
 ﻿//for some reason these are not included in the game strings.
 
-1 ^Hunger^
-2 ^Comfort^
-3 ^Hygiene^
-4 ^Bladder^
-5 ^Energy^
-6 ^Fun^
-7 ^Social^
-8 ^Room^
+1 ^Голод^
+2 ^Комфорт^
+3 ^Гигиена^
+4 ^Туалет^
+5 ^Бодрость^
+6 ^Веселье^
+7 ^Общение^
+8 ^Обстановка^

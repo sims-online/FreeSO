@@ -1,19 +1,19 @@
-﻿1 ^Sort by:^
-2 ^Friends^
-3 ^Enemies^
-4 ^Almost-Friends^
-5 ^Almost-Enemies^
-6 ^Roommates^
+﻿1 ^Сортировка:^
+2 ^Друзья^
+3 ^Враги^
+4 ^Почти друзья^
+5 ^Почти враги^
+6 ^Соседи^
 
-7 ^Friends %s - Enemies %s^
+7 ^Друзей %s — врагов %s^
 
-8 ^Incoming^
-9 ^Outgoing^
+8 ^Входящие^
+9 ^Исходящие^
 
-10 ^Friendship Web^
-11 ^Friendship Web (%s)^
+10 ^Сеть дружбы^
+11 ^Сеть дружбы (%s)^
 
-12 ^Switch to Incoming^
-13 ^Switch to Outgoing^
+12 ^Показать входящие^
+13 ^Показать исходящие^
 
-14 ^Search:^
+14 ^Поиск:^

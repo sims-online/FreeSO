@@ -1,13 +1,13 @@
-﻿1 ^Skill Gameplay Enabled^
-2 ^Visitor Skills Disabled^
-3 ^Skill Gameplay Disabled^
+﻿1 ^Навыки включены^
+2 ^Навыки для гостей отключены^
+3 ^Навыки отключены^
 
-4 ^You can only change skill gameplay when the lot is offline!^
+4 ^Менять режим навыков можно, только когда участок закрыт!^
 
-5 ^Skill Gameplay Mode^
-6 ^You can change how skills are handled on your lot. If skill gameplay is disabled, affected sims will not earn any money from money objects, or gain any skills. However, their skills will not decay either, allowing for more casual gameplay.^
-7 ^Your lot type has skill gameplay disabled for visitors by default.^
+5 ^Режим навыков^
+6 ^Можно выбрать, как работают навыки на вашем участке. Если навыки отключены, симы не будут зарабатывать на объектах для заработка и не будут качать навыки. Зато навыки и не будут падать — так играть спокойнее.^
+7 ^На участках вашего типа навыки для гостей по умолчанию отключены.^
 
-8 ^Enable Skill/Money Gameplay^
-9 ^Disable Skill Gameplay for Visitors^
-10 ^Disable Skill Gameplay for All^
+8 ^Включить навыки и заработок^
+9 ^Отключить навыки для гостей^
+10 ^Отключить навыки для всех^
