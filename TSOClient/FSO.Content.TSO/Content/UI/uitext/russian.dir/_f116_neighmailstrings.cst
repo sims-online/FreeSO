@@ -1,81 +1,77 @@
 ﻿//mail
 
 //nominations starting [event] (nhood name, end date, award sum)
-1 ^Nominate your Mayor!^
-2 ^The election cycle for %s has started, and we're looking for nominations for which resident should become Mayor. To submit a nomination, click the button below. You have until %s!^
+1 ^Выдвиньте мэра!^
+2 ^В районе %s начались выборы — мы собираем кандидатуры жителей на пост мэра. Чтобы выдвинуть кандидата, нажмите кнопку ниже. Срок — до %s!^
 
 //elections starting [event] (nhood name, end date, award sum)
-3 ^Vote for your Mayor!^
-4 ^The candidates have been selected, and final voting for the Mayor of %s has started. To view the candidates and cast your vote, click the button below. You have until %s!^
+3 ^Голосуйте за мэра!^
+4 ^Кандидаты определены, началось голосование за мэра района %s. Чтобы посмотреть кандидатов и проголосовать, нажмите кнопку ниже. Срок — до %s!^
 
 //elections over [sent to voters] (winner, nhood name, other placements)
-5 ^Your new Mayor!^
-6 ^The votes are in - %s is now the mayor of %s! Why not celebrate at your town hall? Your new mayor should be getting set up there. ^ //todo: runners up?
+5 ^Ваш новый мэр!^
+6 ^Голоса подсчитаны — %s теперь мэр района %s! Почему бы не отпраздновать в ратуше? Новый мэр как раз должен там обустраиваться. ^ //todo: runners up?
 
 //player nominated [sent to nominated player] (nhood name, deadline)
-7 ^Run for Election!^
-8 ^Congratulations! You have been nominated by 3 or more players to become the Mayor of the neighborhood you are a resident of: %s. If you wish to run in the election, click the button below before the end of nominations on %s - when the top nominated sims will run for election. If not, simply ignore this message.^
+7 ^Выдвигайтесь на выборы!^
+8 ^Поздравляем! Не меньше 3 игроков выдвинули вас в мэры района, где вы живёте: %s. Если хотите участвовать в выборах, нажмите кнопку ниже до окончания выдвижения %s — тогда симы с наибольшим числом выдвижений станут кандидатами. Если не хотите, просто проигнорируйте это письмо.^
 
 //nomination accepted [after accepting a nomination] (nhood name, end date)
-9 ^Nomination Accepted^
-10 ^This email is just to confirm that you have accepted your nominations to run for Mayor of %s. We'll let you know if you made it into the final election on %s.^
+9 ^Выдвижение принято^
+10 ^Подтверждаем: вы согласились баллотироваться в мэры района %s. Мы сообщим %s, прошли ли вы в финальный тур.^
 
 //player running confirmation [sent to player running for election] (nhood name, comment, end date)
-11 ^Running for Mayor^
-12 ^Congratulations! You are now running for Mayor in your neighborhood, %s, as you were among the top nominated sims! Your campaign comment was "%s", and you'll find out if you won on %s.^
+11 ^Вы баллотируетесь в мэры^
+12 ^Поздравляем! Вы баллотируетесь в мэры своего района %s, потому что оказались среди самых выдвигаемых симов! Ваше предвыборное обращение: «%s». Результаты будут известны %s.^
 
 //player nominated but not enough [sent once candidates are chosen, and nominated player is not in top] (nhood name, end date)
-13 ^Not enough Nominations!^
-14 ^Unfortunately, you were not nominated enough times to run in the final election for %s. You can still vote for any of the candidates, and help decide who will become Mayor on %s.^
+13 ^Недостаточно выдвижений!^
+14 ^К сожалению, вас выдвинули недостаточно раз, чтобы участвовать в финальном туре выборов в районе %s. Вы всё равно можете проголосовать за любого кандидата и помочь выбрать мэра %s.^
 
 //neighborhood gameplay ban (reason, duration)
-15 ^NEIGHBORHOOD GAMEPLAY BAN^
-16 ^This email is to inform you that you have been banned from neighborhood gameplay for abuse. 
-Reason: %s
-Duration: %s
-For more information on the rules surrounding neighborhood gameplay, see http://freeso.org/nhoodrules.^
+15 ^ОТСТРАНЕНИЕ ОТ ЖИЗНИ РАЙОНА^
+16 ^Сообщаем, что вы отстранены от жизни района за нарушения.
+Причина: %s
+Срок: %s
+По вопросам обращайтесь к администрации сервера.^
 
 //mayor term ending warning (nhood name, end date)
-17 ^Term Length Reminder^
-18 ^Good morning, mayor! This message is just to inform you that another election cycle is starting in %s, that will end on %s. If you wish to continue being the mayor of this neighborhood, you should run for re-election. You'll lose control of the Town Hall if you don't get re-elected, so make sure you've done everything you want to!^
+17 ^Напоминание о сроке^
+18 ^Доброе утро, мэр! Сообщаем, что новый избирательный цикл начнётся через %s и закончится %s. Если хотите остаться мэром этого района, баллотируйтесь снова. Если вас не переизберут, вы потеряете управление ратушей, так что успейте сделать всё, что хотели!^
 
 //mayor term ended
-19 ^Out with the Old^ (new mayor name, nhood name)
-20 ^The people have spoken, and you're out! %s is the new mayor of %s. If you had any non-donated objects on the town hall, they have been returned to your inventory. The donator whitelist has also been reset.^
+19 ^Старое уходит^ (new mayor name, nhood name)
+20 ^Народ сказал своё слово, и вы больше не мэр! %s — новый мэр района %s. Если в ратуше были ваши непожертвованные объекты, они возвращены в инвентарь. Список жертвователей тоже сброшен.^
 
-21 ^No Longer Mayor^ (nhood name)
-22 ^You are no longer the mayor of %s. If you had any non-donated objects on the town hall, they have been returned to your inventory. The donator whitelist has also been reset.^
+21 ^Вы больше не мэр^ (nhood name)
+22 ^Вы больше не мэр района %s. Если в ратуше были ваши непожертвованные объекты, они возвращены в инвентарь. Список жертвователей тоже сброшен.^
 
-23 ^Thank You!^ (avatar name, nhood name)
-24 ^Your nomination for %s to become mayor of %s has been counted. Remember that this vote is final - you also cannot vote again on this sim, another sim or even a relative's account.^
+23 ^Спасибо!^ (avatar name, nhood name)
+24 ^Ваше выдвижение %s в мэры района %s учтено. Помните: решение окончательное — повторно выдвинуть этого или другого сима нельзя, даже с аккаунта родственника.^
 
-25 ^Thank You!^(avatar name, nhood name)
-26 ^Your vote for %s to become mayor of %s has been counted. Remember that this vote is final - you also cannot vote again on this sim, another sim or even a relative's account.^
+25 ^Спасибо!^(avatar name, nhood name)
+26 ^Ваш голос за %s в мэры района %s учтён. Помните: решение окончательное — повторно проголосовать за этого или другого сима нельзя, даже с аккаунта родственника.^
 
-27 ^Congratulations!^ (nhood name, vote count - always plural)
-28 ^You have become the mayor of %s!! With a whopping %s votes, you came out on top of all the other candidates. To check out your new powers in the neighborhood go to the Mayor tab on its page - you will see some unique controls in place of the usual voting panel, mostly to do with the Town Hall. You'll also find you can make prioritised posts on the Bulletin Board, and will show up as mayor on properties within your neighborhood. Go and show off or something.
+27 ^Поздравляем!^ (nhood name, vote count - always plural)
+28 ^Вы стали мэром района %s!! Набрав целых %s голосов, вы обошли всех остальных кандидатов. Чтобы посмотреть свои новые возможности, откройте вкладку «Мэр» на странице района — вместо обычной панели голосования там будут особые кнопки, в основном для управления ратушей. Ещё вы сможете делать приоритетные записи на доске объявлений, а на участках вашего района будет видно, что вы мэр. Можете похвастаться.
+До следующего месяца, веселитесь!^
 
-Until next month, have fun!^
+29 ^Выборы отменены^ (nhood name)
+30 ^С сожалением сообщаем, что ваш район %s слишком опустился в рейтинге, чтобы проводить выборы. Зато в других районах открылись совершенно новые возможности... правда, не для вас. Нынешний мэр будет снят в конце месяца, но ратушу всё ещё можно будет открывать (но -не изменять-). Возможно, стоит устроить мэру прощальную вечеринку и убедиться, что участком можно пользоваться с одними пожертвованными объектами!^
 
-29 ^Election Cancelled^ (nhood name)
-30 ^We regret to inform you that your neighborhood, %s, has fallen too far in the rankings to be eligible for elections. However, this means that whole new opportunities have arisen in other neighborhoods... just, uh, not for you. The current Mayor will be removed at the end of this month, but its Town Hall should still remain openable (but -uneditable-). You may wish to have a farewell party for your mayor, and make sure the property is still usable with only the donated objects left!^
-
-31 ^Your, uh, new Mayor^ (nhood name)
-32 ^So apparently, every important person in %s has disappeared overnight, leaving absolutely nobody to become Mayor. Only one person showed up to the polling station, a llama. Yes, we know that doesn't count as a person - but we were desperate so let it run anyways. It's now the mayor, and its only ordinance is to be fed hourly. Strangely, this is clearly the best life for everyone. Thanks.^
+31 ^Ваш, кхм, новый мэр^ (nhood name)
+32 ^Похоже, все важные персоны района %s за ночь куда-то исчезли, и мэром стать абсолютно некому. На избирательный участок пришёл лишь один кандидат — лама. Да, мы знаем, что это не человек, но выхода не было, и мы её допустили. Теперь она мэр, и её единственный указ — кормить её каждый час. Как ни странно, всем от этого явно лучше. Спасибо.^
 
 //player nominated but not accepted [sent once candidates are chosen] (nhood name, end date)
-33 ^Nomination not Accepted!^
-34 ^You were nominated multiple times, but did not accept to run for mayor of %s in time. You can still vote for any of the candidates, and help decide who will become Mayor on %s. ^
+33 ^Выдвижение не принято!^
+34 ^Вас выдвигали несколько раз, но вы не успели согласиться баллотироваться в мэры района %s. Вы всё равно можете проголосовать за любого кандидата и помочь выбрать мэра %s. ^
 
 //free-vote info
-35 ^Free Vote Enrollment^ (nhood name)
-36 ^Unfortunately, your neighborhood %s was not popular enough to have elections of its own... However, this means that your neighborhood is entirely neutral, meaning you are entitled to a Free Vote!
+35 ^Запись на свободный голос^ (nhood name)
+36 ^К сожалению, ваш район %s недостаточно популярен для собственных выборов... Зато он полностью нейтрален, а значит, вам положен свободный голос!
+Свободный голос позволяет проголосовать за мэра на одних выборах в любом подходящем районе — например, в районе, где вы часто бываете, или за конкретного сима, которому вы хотите доверить ратушу для мероприятий и встреч! Ваш голос весит меньше, чем голос жителя района, но его может хватить, чтобы склонить чашу весов или вообще вывести кандидата в финальный тур. Демократия — это захватывающе, правда?
+Нажмите кнопку ниже, чтобы выбрать район для свободного голоса. После записи вам будут приходить бюллетени выдвижения и голосования этого района. Учтите, что сменить район можно только в следующем избирательном цикле!^
 
-A Free Vote allows you to vote for the mayor in one election, from any eligible neighborhood. This could be an election in a neighborhood that you visit often, or for a specific person you want to control a town hall for events and gatherings! Your vote won't count as much as someone who lives in that neighborhood, but it could still be enough to tip the scales in a candidate's favor, or get them on the ballot at all. Isn't democracy exciting?
-
-Click the button below to choose a neighborhood to free-vote in. Once you are signed up to a neighborhood's election, you will receive nomination and election ballots for that neighborhood. Note that you cannot change your election neighborhood until the next voting cycle!^
-
-37 ^Free Vote Confirmation^ (nhood name)
-38 ^Thank you for signing up for the Free Vote! Democracy would offer you a firm handshake, if it existed in any physical form.
-
-Nominations and Votes you cast in this election cycle will be for the neighborhood %s. Choose your candidates wisely!^
+37 ^Свободный голос подтверждён^ (nhood name)
+38 ^Спасибо за запись на свободный голос! Демократия крепко пожала бы вам руку, если бы у неё была физическая форма.
+Выдвижения и голоса в этом цикле будут засчитаны району %s. Выбирайте кандидатов с умом!^
