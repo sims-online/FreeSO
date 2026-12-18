@@ -1070,7 +1070,11 @@ namespace FSO.LotView
             //destroy any features that are no longer enabled.
 
             var config = WorldConfig.Current;
-            if (ForceAdvLight)
+            if (FSOEnvironment.NoMinMaxBlend)
+            {
+                config.LightingMode = 0; // sims-online: advanced lighting needs Min/Max blending
+            }
+            else if (ForceAdvLight)
             {
                 config.LightingMode = Math.Max(config.LightingMode, 1);
             }

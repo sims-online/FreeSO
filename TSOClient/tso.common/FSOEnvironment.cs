@@ -45,6 +45,11 @@ namespace FSO.Common
         /// content from APK assets, but our content is unpacked to app storage.
         /// </summary>
         public static Func<IServiceProvider, Microsoft.Xna.Framework.Content.ContentManager> CreateContentManager;
+        /// <summary>
+        /// sims-online: MonoGame for Android has no Min/Max blend functions, which advanced (lightmap) lighting needs.
+        /// When set, lots always use simple lighting.
+        /// </summary>
+        public static bool NoMinMaxBlend;
         public static bool NoSound = false;
         public static int RefreshRate = 60;
 

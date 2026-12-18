@@ -283,6 +283,7 @@ namespace FSO.Android
             FSOEnvironment.MissingTSO = !File.Exists(Path.Combine(tsoDir, "tuning.dat"));
             FSOEnvironment.TextInputPrompt = PromptText;
             FSOEnvironment.CreateContentManager = (services) => new FileContentManager(services);
+            FSOEnvironment.NoMinMaxBlend = true;
             FSO.Files.ImageLoader.UseSoftLoad = false;
             AssemblyUtils.Entry = typeof(TSOGame).Assembly;
 
@@ -319,6 +320,8 @@ namespace FSO.Android
                     ? InputTypes.ClassText | InputTypes.TextVariationPassword
                     : InputTypes.ClassText | (singleLine ? 0 : InputTypes.TextFlagMultiLine);
                 if (singleLine) edit.SetSingleLine(true);
+                // SetSingleLine replaces the transformation method, so mask passwords after it
+                if (password) edit.TransformationMethod = global::Android.Text.Method.PasswordTransformationMethod.Instance;
                 edit.SetSelection(edit.Text.Length);
 
                 var builder = new AlertDialog.Builder(this)
