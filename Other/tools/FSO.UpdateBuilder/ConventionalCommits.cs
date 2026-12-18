@@ -52,6 +52,8 @@ namespace FSO.UpdateBuilder
             var results = ConventionalCommitsRegex.Match(msg);
         }
 
+        private static readonly Regex TrailerRegex = new Regex(@"^(Co-Authored-By|Claude-Session|Signed-off-by|Reviewed-by|Acked-by):", RegexOptions.IgnoreCase);
+
         public static bool AddToChangelog(StringBuilder changelog, ref ConventionalCommitsBump bump, Commit commit)
         {
             var results = ConventionalCommitsRegex.Match(commit.Message);
@@ -95,7 +97,8 @@ namespace FSO.UpdateBuilder
             {
                 var line = lines[i].Trim();
 
-                if (line.Length == 0)
+                // trailers (Co-Authored-By, Claude-Session, Signed-off-by...) don't belong in player-facing notes
+                if (line.Length == 0 || TrailerRegex.IsMatch(line))
                 {
                     continue;
                 }
