@@ -51,16 +51,10 @@ namespace FSO.Server.Api.Core.Controllers
 
                         LastModel.name = name;
 
-                        int onlineCount = 0;
-
-                        foreach (int shardId in LastModel.shards)
-                        {
-                            var lotstatus = da.LotClaims.AllLocations(shardid);
-
-                            onlineCount += lotstatus.Sum(x => x.active);
-                        }
-
-                        LastModel.onlineCount = onlineCount;
+                        // sims-online: count every sim in the game (city or lot). The old loop summed
+                        // sims on lots only, and for the shard id from the query string (shardid, 0 when
+                        // absent) instead of the loop's shardId, so it always reported 0.
+                        LastModel.onlineCount = da.AvatarClaims.GetAllActiveAvatarsCount() ?? 0;
                         LastModel.versionInfo = api.Config.VersionInfoJson;
                     }
                 }
