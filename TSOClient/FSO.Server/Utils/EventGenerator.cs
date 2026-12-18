@@ -94,20 +94,29 @@ namespace FSO.Server.Utils
                         int index = 0;
                         foreach (var obj in gift.guids)
                         {
-                            string mail_sender = index == 0 ? $"Event: {option.label}" : null;
+                            string mail_sender = index == 0 ? (gift.sender ?? $"Event: {option.label}") : null;
                             string mail_subject = index == 0 ? gift.title : null;
                             string mail_message = index == 0 ? gift.description : null;
 
                             index++;
 
                             // Does the event need updated?
-                            var existingEvent = events.Find(x => 
+                            // sims-online: find the gift by its object, not by its mail text, and
+                            // update a changed text (e.g. a translation) in place. Matching on the text made
+                            // any edit add a second event, so players who already had the gift got it again.
+                            var existingEvent = events.Find(x =>
                                 x.type == Database.DA.DbEvents.DbEventType.free_object &&
                                 x.value == (int)obj &&
                                 x.value2 == 1 &&
-                                x.mail_sender_name == mail_sender &&
-                                x.mail_subject == mail_subject &&
-                                x.mail_message == mail_message);
+                                (x.mail_subject != null) == (mail_subject != null));
+
+                            if (existingEvent != null && !disabled &&
+                                existingEvent.start_day == optionStart && existingEvent.end_day == optionEnd &&
+                                (existingEvent.mail_sender_name != mail_sender || existingEvent.mail_subject != mail_subject ||
+                                 existingEvent.mail_message != mail_message))
+                            {
+                                da.Events.UpdateMail(existingEvent.event_id, mail_sender, mail_subject, mail_message);
+                            }
 
                             if (existingEvent != null)
                             {

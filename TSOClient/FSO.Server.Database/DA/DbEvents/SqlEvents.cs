@@ -28,6 +28,13 @@ namespace FSO.Server.Database.DA.DbEvents
             return result;
         }
 
+        public bool UpdateMail(int event_id, string sender_name, string subject, string message)
+        {
+            return Context.Connection.Execute("UPDATE fso_events SET mail_sender_name = @sender_name, mail_subject = @subject, " +
+                "mail_message = @message WHERE event_id = @event_id",
+                new { event_id, sender_name, subject, message }) > 0;
+        }
+
         public bool Delete(int event_id)
         {
             return Context.Connection.Execute("DELETE FROM fso_events WHERE event_id = @event_id", new { event_id = event_id }) > 0;

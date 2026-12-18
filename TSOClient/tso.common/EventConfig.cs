@@ -13,6 +13,8 @@
         public string title;
         public string description;
         public uint[] guids;
+        /// <summary>sims-online: mail sender name; default "Event: (option label)".</summary>
+        public string sender;
     }
 
     public struct EventModifierOption

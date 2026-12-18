@@ -10,6 +10,7 @@ namespace FSO.Server.Database.DA.DbEvents
         List<DbEvent> GetActive(DateTime time);
         int Add(DbEvent evt);
         bool Delete(int event_id);
+        bool UpdateMail(int event_id, string sender_name, string subject, string message);
 
         bool TryParticipate(DbEventParticipation p);
         bool Participated(DbEventParticipation p);
