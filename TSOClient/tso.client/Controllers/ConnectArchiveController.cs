@@ -266,7 +266,7 @@ namespace FSO.Client.Controllers
             GlobalSettings.Default.Save();
 
             SwitchMode(LastMode);
-            View.SetProgressArchive(0, "Awaiting user input");
+            View.SetProgressArchive(0, GameFacade.Strings.GetString("f128", "352"));
         }
 
         public void TickRPC()

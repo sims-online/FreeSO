@@ -284,6 +284,13 @@ namespace FSO.Android
             FSOEnvironment.TextInputPrompt = PromptText;
             FSOEnvironment.CreateContentManager = (services) => new FileContentManager(services);
             FSOEnvironment.NoMinMaxBlend = true;
+            // the release workflow attaches the APK under this fixed name
+            FSOEnvironment.AppDownloadUrl = "https://github.com/sims-online/FreeSO/releases/latest/download/sims-online-android.apk";
+            FSOEnvironment.OpenUrl = (url) => RunOnUiThread(() =>
+            {
+                try { StartActivity(new Intent(Intent.ActionView, global::Android.Net.Uri.Parse(url))); }
+                catch (Exception e) { global::Android.Util.Log.Warn("FreeSO", "open url: " + e.Message); }
+            });
             FSO.Files.ImageLoader.UseSoftLoad = false;
             AssemblyUtils.Entry = typeof(TSOGame).Assembly;
 

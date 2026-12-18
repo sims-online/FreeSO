@@ -122,7 +122,7 @@ namespace FSO.Client.UI.Archive
 
             ButtonBox = new UIHBoxContainer() { VerticalAlignment = UIContainerVerticalAlignment.Middle };
             ButtonBox.Add(AddServerButton = new UIButton() { Caption = GetString("147") });
-            ButtonBox.Add(JoinButton = new UIButton() { Caption = "Join", Disabled = true });
+            ButtonBox.Add(JoinButton = new UIButton() { Caption = GameFacade.Strings.GetString("f128", "349"), Disabled = true });
             ButtonBox.AutoSize();
 
             ServerTable = new UIGenericTable([

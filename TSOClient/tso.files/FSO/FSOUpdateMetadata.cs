@@ -36,7 +36,11 @@
 
         public FSOUpdateFile CurrentPlatform()
         {
-            if (OperatingSystem.IsMacOS())
+            if (OperatingSystem.IsAndroid())
+            {
+                return null; // sims-online: the Android app is updated by installing a new APK
+            }
+            else if (OperatingSystem.IsMacOS())
             {
                 return mac;
             }

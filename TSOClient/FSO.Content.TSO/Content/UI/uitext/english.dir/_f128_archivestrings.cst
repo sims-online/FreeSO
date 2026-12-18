@@ -319,3 +319,18 @@ Only use Volcanic on a server when you absolutely need to, for instance if you'r
 347 ^Hash signature mismatch - manifest is invalid. Please contact the provider of the archive data.^
 
 348 ^Lot Information^
+
+349 ^Join^
+
+350 ^Hide Hints^
+
+351 ^Previous^
+
+352 ^Awaiting user input^
+
+353 ^Download^
+
+354 ^This server needs version %s, but you have %s.
+
+Download the new version of the app and install it over the old one:
+%s^

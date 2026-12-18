@@ -50,6 +50,12 @@ namespace FSO.Common
         /// When set, lots always use simple lighting.
         /// </summary>
         public static bool NoMinMaxBlend;
+        /// <summary>
+        /// sims-online: set on platforms that can't patch themselves (Android): where to get a new build,
+        /// and how to open that link.
+        /// </summary>
+        public static string AppDownloadUrl;
+        public static Action<string> OpenUrl;
         public static bool NoSound = false;
         public static int RefreshRate = 60;
 

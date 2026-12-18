@@ -187,8 +187,42 @@ namespace FSO.Client.Controllers
             File.WriteAllText(manifestOutPath, result);
         }
 
+        /// <summary>
+        /// sims-online: Android can't apply desktop updates; point to the new APK instead.
+        /// </summary>
+        private void ShowAppDownload(FSOVersionInfo targetVersion)
+        {
+            var url = FSOEnvironment.AppDownloadUrl;
+            _UpdaterAlert = UIScreen.GlobalShowAlert(new UIAlertOptions()
+            {
+                Title = GameFacade.Strings.GetString("f101", "21"),
+                Message = GameFacade.Strings.GetString("f128", "354", [targetVersion.id, FSOVersionInfo.Current.id, url]),
+                Width = 600,
+                Buttons = new UIAlertButton[]
+                {
+                    new UIAlertButton(UIAlertButtonType.OK, (btn) =>
+                    {
+                        FSOEnvironment.OpenUrl?.Invoke(url);
+                        UIScreen.RemoveDialog(_UpdaterAlert);
+                        Continue(false);
+                    }, GameFacade.Strings.GetString("f128", "353")),
+                    new UIAlertButton(UIAlertButtonType.Cancel, (btn) =>
+                    {
+                        UIScreen.RemoveDialog(_UpdaterAlert);
+                        Continue(false);
+                    }),
+                }
+            }, true);
+        }
+
         public void PromptUpdate(FSOVersionInfo targetVersion)
         {
+            if (FSOEnvironment.AppDownloadUrl != null)
+            {
+                ShowAppDownload(targetVersion);
+                return;
+            }
+
             // If the channel is different or the target version is a downgrade, show a warning before we fetch the changelog
 
             var current = FSOVersionInfo.Current;
@@ -362,6 +396,12 @@ namespace FSO.Client.Controllers
 
         public void DoUpdate(FSOVersionInfo targetVersion)
         {
+            if (FSOEnvironment.AppDownloadUrl != null)
+            {
+                ShowAppDownload(targetVersion);
+                return;
+            }
+
             var current = FSOVersionInfo.Current;
 
             // Temporary dialog shown while getting update data.

@@ -5,6 +5,7 @@
 #   3. builds a signed release APK.
 # Usage: build-apk.sh <version.json> <out-dir>
 # Signing: ANDROID_KEYSTORE (path), ANDROID_KEYSTORE_PASS, ANDROID_KEY_ALIAS; without them a debug key is used.
+# ANDROID_VERSION_CODE: integer versionCode, must grow with every build installed over the previous one (CI: run number).
 set -euo pipefail
 VERSION_JSON=$(realpath "$1")
 OUT=$(realpath -m "$2")
@@ -28,7 +29,12 @@ if [ -n "${ANDROID_KEYSTORE:-}" ]; then
   SIGN=(-p:AndroidKeyStore=true "-p:AndroidSigningKeyStore=$ANDROID_KEYSTORE" "-p:AndroidSigningKeyAlias=$ANDROID_KEY_ALIAS"
         "-p:AndroidSigningKeyPass=env:ANDROID_KEYSTORE_PASS" "-p:AndroidSigningStorePass=env:ANDROID_KEYSTORE_PASS")
 fi
-dotnet publish "$HERE/FSO.Android.csproj" -c Release -f net9.0-android -o "$WORK/apk" -nologo "${SIGN[@]}"
+# display version = release id from version.json (e.g. v1.2.0 -> 1.2.0)
+DISPLAY=$(sed -n 's/.*"id"[[:space:]]*:[[:space:]]*"v\{0,1\}\([^"]*\)".*/\1/p' "$VERSION_JSON" | head -1)
+[ -n "$DISPLAY" ] || { echo "no id in $VERSION_JSON" >&2; exit 1; }
+VERS=("-p:ApplicationDisplayVersion=$DISPLAY")
+[ -n "${ANDROID_VERSION_CODE:-}" ] && VERS+=("-p:ApplicationVersion=$ANDROID_VERSION_CODE")
+dotnet publish "$HERE/FSO.Android.csproj" -c Release -f net9.0-android -o "$WORK/apk" -nologo "${SIGN[@]}" "${VERS[@]}"
 mkdir -p "$OUT"
 cp "$WORK"/apk/*-Signed.apk "$OUT/"
 ls -l "$OUT"

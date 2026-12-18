@@ -28,7 +28,7 @@ namespace FSO.Client.UI.Hints
             Message = "",
             Buttons = new UIAlertButton[]
             {
-                new UIAlertButton(UIAlertButtonType.Cancel, (btn) => { }, "Previous"),
+                new UIAlertButton(UIAlertButtonType.Cancel, (btn) => { }, GameFacade.Strings.GetString("f128", "351")),
                 new UIAlertButton(UIAlertButtonType.OK, (btn) => { }),
             },
             AllowBB = true
@@ -58,7 +58,7 @@ namespace FSO.Client.UI.Hints
 
             formField.Add(new UILabel
             {
-                Caption = "Hide Hints"
+                Caption = GameFacade.Strings.GetString("f128", "350")
             });
 
             Opacity = 1f;
