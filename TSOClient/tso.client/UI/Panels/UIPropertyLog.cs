@@ -32,7 +32,7 @@ namespace FSO.Client.UI.Panels
             this.RenderScript("chatdialog.uis");
             this.SetSize(400, 255);
 
-            this.Caption = "Property Log";
+            this.Caption = GameFacade.Strings.GetString("f100", "28");
 
             ChatHistoryBackground = new UIImage(GetTexture((ulong)0x7A400000001)).With9Slice(13, 13, 13, 13);
             ChatHistoryBackground.Position = new Vector2(19, 39);

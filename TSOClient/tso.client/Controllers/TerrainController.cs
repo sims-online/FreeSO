@@ -717,7 +717,7 @@ namespace FSO.Client.Controllers
                         Message = "",
                         Buttons = new UIAlertButton[] { },
                         //TODO: Find something in string tables?
-                        Title = "Buy Property",
+                        Title = GameFacade.Strings.GetString("f100", "17"),
                         ProgressBar = true,
                         Width = 300
                     }, true);

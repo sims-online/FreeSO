@@ -788,17 +788,17 @@ namespace FSO.Client.UI.Screens
             switch (state) 
             {
                 case 4: //loading vm (25%-75%)
-                    JoinLotProgress.ProgressCaption = "Loading Objects... (" + vm.FSOVObjLoaded + "/" + vm.FSOVObjTotal + ")";
+                    JoinLotProgress.ProgressCaption = GameFacade.Strings.GetString("f100", "14", [vm.FSOVObjLoaded.ToString(), vm.FSOVObjTotal.ToString()]);
                     JoinLotProgress.Progress = 100f * (0.25f + progress * 0.5f);
                     break;
                 case 5: //loading world (75%-90%)
                     if (World.PreloadProgress > 0)
                     {
-                        JoinLotProgress.ProgressCaption = "Loading Surrounding Lots... (" + World.PreloadProgress + "/" + 9 + ")";
+                        JoinLotProgress.ProgressCaption = GameFacade.Strings.GetString("f100", "15", [World.PreloadProgress.ToString(), "9"]);
                         JoinLotProgress.Progress = 100f * (0.9f);
                     } else
                     {
-                        JoinLotProgress.ProgressCaption = "Loading Graphics... (" + World.PreloadObjProgress + "/" + vm.FSOVObjTotal + ")";
+                        JoinLotProgress.ProgressCaption = GameFacade.Strings.GetString("f100", "16", [World.PreloadObjProgress.ToString(), vm.FSOVObjTotal.ToString()]);
                         JoinLotProgress.Progress = 100f * (0.75f + progress * 0.15f);
                     }
                     break;

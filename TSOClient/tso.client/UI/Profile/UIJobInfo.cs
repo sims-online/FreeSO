@@ -104,7 +104,7 @@ namespace FSO.Client.UI.Panels.Profile
 
         public UIJobInfo(JobInformation jobInformation) : base(new UIAlertOptions()
         {
-            Title = "Job Details",
+            Title = GameFacade.Strings.GetString("f100", "20"),
             Width = 400,
             Height = jobInformation.MaxLevel ? 200 : 348,
             Message = "",
@@ -157,7 +157,7 @@ namespace FSO.Client.UI.Panels.Profile
             HoursTitle.CaptionStyle = HoursTitle.CaptionStyle.Clone();
             HoursTitle.CaptionStyle.Size = 14;
             HoursTitle.Alignment = TextAlignment.Left | TextAlignment.Middle;
-            HoursTitle.Caption = "Hours";
+            HoursTitle.Caption = GameFacade.Strings.GetString("f100", "21");
             this.Add(HoursTitle);
 
             Hours = new UILabel
@@ -208,7 +208,7 @@ namespace FSO.Client.UI.Panels.Profile
             PositionTitle.CaptionStyle.Size = 14;
             PositionTitle.CaptionStyle.Shadow = false;
             PositionTitle.Alignment = TextAlignment.Left | TextAlignment.Middle;
-            PositionTitle.Caption = "Position";
+            PositionTitle.Caption = GameFacade.Strings.GetString("f100", "22");
             this.Add(PositionTitle);
 
             Title = new UILabel
@@ -252,7 +252,7 @@ namespace FSO.Client.UI.Panels.Profile
                 PromotionRequirements.CaptionStyle.Size = 16;
                 PromotionRequirements.CaptionStyle.Shadow = true;
                 PromotionRequirements.Alignment = TextAlignment.Left | TextAlignment.Middle;
-                PromotionRequirements.Caption = "Promotion Requirements:";
+                PromotionRequirements.Caption = GameFacade.Strings.GetString("f100", "23");
                 this.Add(PromotionRequirements);
                 verticalSpace += 16 + standardVerticalSpace;
 
@@ -275,7 +275,7 @@ namespace FSO.Client.UI.Panels.Profile
                 PerformanceTitle.CaptionStyle.Size = 14;
                 PerformanceTitle.CaptionStyle.Shadow = false;
                 PerformanceTitle.Alignment = TextAlignment.Left | TextAlignment.Middle;
-                PerformanceTitle.Caption = "Performance";
+                PerformanceTitle.Caption = GameFacade.Strings.GetString("f100", "24");
                 this.Add(PerformanceTitle);
 
                 int progressBarWidth = 145;
@@ -312,7 +312,7 @@ namespace FSO.Client.UI.Panels.Profile
                 NextPositionTitle.CaptionStyle.Size = 14;
                 NextPositionTitle.CaptionStyle.Shadow = false;
                 NextPositionTitle.Alignment = TextAlignment.Left | TextAlignment.Middle;
-                NextPositionTitle.Caption = "Next Position";
+                NextPositionTitle.Caption = GameFacade.Strings.GetString("f100", "25");
                 this.Add(NextPositionTitle);
 
                 NextPosition = new UILabel

@@ -559,7 +559,7 @@ namespace FSO.Client.UI.Panels
             NHoodTab.X += 42;
             NHoodTabBackground.X += 42;
             NHoodTabButton.X += 42;
-            NHoodTabButton.Tooltip = "Neighborhoods";
+            NHoodTabButton.Tooltip = GameFacade.Strings.GetString("f100", "27");
 
             BackgroundImageGizmo = ui.Create<UIImage>("BackgroundImageGizmo");
             this.AddAt(0, BackgroundImageGizmo);

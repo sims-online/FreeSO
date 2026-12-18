@@ -203,7 +203,7 @@ namespace FSO.Client.UI.Panels
             var ui = Content.Content.Get().CustomUI;
             var gd = GameFacade.GraphicsDevice;
 
-            BudgetButton.Tooltip = "User List";
+            BudgetButton.Tooltip = GameFacade.Strings.GetString("f100", "26");
             BudgetButton.Texture = ui.Get("archive_clientsbtn.png").Get(gd);
 
             BudgetButton.OnButtonClick += UserListButtonClick;

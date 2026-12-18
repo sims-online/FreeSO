@@ -11,3 +11,33 @@
 11 ^Current Task^
 12 ^Downloading 3D Meshes... (%s%)^
 13 ^Toggle Isometric View (F12)^
+
+14 ^Loading Objects... (%s/%s)^
+
+15 ^Loading Surrounding Lots... (%s/%s)^
+
+16 ^Loading Graphics... (%s/%s)^
+
+17 ^Buy Property^
+
+18 ^Size^
+
+19 ^Floors^
+
+20 ^Job Details^
+
+21 ^Hours^
+
+22 ^Position^
+
+23 ^Promotion Requirements:^
+
+24 ^Performance^
+
+25 ^Next Position^
+
+26 ^User List^
+
+27 ^Neighborhoods^
+
+28 ^Property Log^

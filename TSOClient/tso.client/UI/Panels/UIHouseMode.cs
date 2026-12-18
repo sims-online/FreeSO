@@ -600,7 +600,7 @@ namespace FSO.Client.UI.Panels
             sizeLabel.Position = new Vector2(LargerButton.X + 3, LargerButton.Y + 11);
             sizeLabel.Size = new Vector2(45, 0);
             sizeLabel.Alignment = TextAlignment.Center;
-            sizeLabel.Caption = "Size";
+            sizeLabel.Caption = GameFacade.Strings.GetString("f100", "18");
             Add(sizeLabel);
 
             var floorsLabel = new UILabel();
@@ -610,7 +610,7 @@ namespace FSO.Client.UI.Panels
             floorsLabel.Position = new Vector2(FloorsLargerButton.X + 3, FloorsLargerButton.Y + 11);
             floorsLabel.Size = new Vector2(45, 0);
             floorsLabel.Alignment = TextAlignment.Center;
-            floorsLabel.Caption = "Floors";
+            floorsLabel.Caption = GameFacade.Strings.GetString("f100", "19");
             Add(floorsLabel);
 
             SizeLevelLabel.X -= 19;

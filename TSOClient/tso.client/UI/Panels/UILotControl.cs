@@ -288,7 +288,7 @@ namespace FSO.Client.UI.Panels
         public GameTitle GetLotTitle()
         {
             var title = GameFacade.Strings.TransformLotName(vm.LotName) + " - " + vm.Entities.Count(x => x is VMAvatar && x.PersistID != 0);
-            if (IsSpectator) title += " (Spectator)";
+            if (IsSpectator) title += GameFacade.Strings.GetString("f114", "18");
             return new GameTitle(title, vm?.TSOState?.LotID ?? 0);
         }
 
