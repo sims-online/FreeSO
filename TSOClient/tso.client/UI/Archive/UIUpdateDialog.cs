@@ -97,8 +97,35 @@ namespace FSO.Client.UI.Archive
             return string.Join(
                 '\n',
                 path.Path.Reverse<FSOUpdateMetadata>().Select((x, index) => 
-                    $"# {x.id} {GameFacade.Strings.GetString("f101", path.FullZipStart && index == path.Path.Count - 1 ? "24" : "23")} \n{x.changelog}")
+                    $"# {x.id} {GameFacade.Strings.GetString("f101", path.FullZipStart && index == path.Path.Count - 1 ? "24" : "23")} \n{LocalizedChangelog(x.changelog)}")
             );
+        }
+
+        /// <summary>
+        /// sims-online: changelogs carry one section per language, each started by a line
+        /// "[ru]" or "[en]". Show the section of the UI language (English as fallback);
+        /// a changelog without sections is shown as is.
+        /// </summary>
+        public static string LocalizedChangelog(string changelog)
+        {
+            if (changelog == null) return "";
+            var sections = new System.Collections.Generic.Dictionary<string, System.Text.StringBuilder>();
+            System.Text.StringBuilder current = null;
+            foreach (var rawLine in changelog.Replace("\r", "").Split('\n'))
+            {
+                var m = System.Text.RegularExpressions.Regex.Match(rawLine.Trim(), @"^\[([a-z]{2})\]$");
+                if (m.Success)
+                {
+                    var lang = m.Groups[1].Value;
+                    if (!sections.TryGetValue(lang, out current)) sections[lang] = current = new System.Text.StringBuilder();
+                    continue;
+                }
+                current?.AppendLine(rawLine);
+            }
+            if (sections.Count == 0) return changelog;
+            var want = FSO.Client.UI.Controls.UILanguageButton.IsRussian ? "ru" : "en";
+            if (sections.TryGetValue(want, out var text) || sections.TryGetValue("en", out text)) return text.ToString().Trim();
+            return changelog;
         }
     }
 }

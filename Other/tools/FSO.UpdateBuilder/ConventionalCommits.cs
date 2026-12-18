@@ -52,21 +52,23 @@ namespace FSO.UpdateBuilder
             var results = ConventionalCommitsRegex.Match(msg);
         }
 
-        private static readonly Regex TrailerRegex = new Regex(@"^(Co-Authored-By|Claude-Session|Signed-off-by|Reviewed-by|Acked-by):", RegexOptions.IgnoreCase);
+        // sims-online: player-facing changelog lines come from commit trailers
+        //   Changelog-ru: <one line for players, Russian>
+        //   Changelog-en: <one line for players, English>
+        //   Changelog: skip            (internal change, leave it out)
+        // A commit without them contributes its subject line to both languages.
+        private static readonly Regex PlayerLineRegex = new Regex(@"^Changelog(-(ru|en))?:\s*(.+)$", RegexOptions.IgnoreCase);
 
-        public static bool AddToChangelog(StringBuilder changelog, ref ConventionalCommitsBump bump, Commit commit)
+        public static bool AddToChangelog(StringBuilder changelogRu, StringBuilder changelogEn, ref ConventionalCommitsBump bump, Commit commit)
         {
             var results = ConventionalCommitsRegex.Match(commit.Message);
 
-            var lines = commit.Message.Split('\n');
+            var lines = commit.Message.Replace("\r", "").Split('\n');
 
             if (results.Success)
             {
                 var type = results.Groups[1].Value;
-                var scope = results.Groups[2].Value;
                 var breaking = results.Groups[3].Value;
-                var message = results.Groups[4].Value;
-                var description = results.Groups[6].Value;
 
                 if (SkipType(type))
                 {
@@ -91,20 +93,46 @@ namespace FSO.UpdateBuilder
                 }
             }
 
-            changelog.AppendLine($"- {lines[0]}");
+            var ru = new List<string>();
+            var en = new List<string>();
 
-            for (int i = 1; i < lines.Length; i++)
+            // Only the trailer block (the last paragraph) counts, so a description that
+            // talks about these trailers isn't taken for one.
+            int end = lines.Length;
+            while (end > 1 && lines[end - 1].Trim().Length == 0) end--;
+            int start = end;
+            while (start > 1 && lines[start - 1].Trim().Length != 0) start--;
+            // start == 1 would mean the "paragraph" is glued to the subject: no trailer block.
+            var trailerBlock = start >= 2 ? lines.Skip(start).Take(end - start) : Enumerable.Empty<string>();
+
+            foreach (var rawLine in trailerBlock)
             {
-                var line = lines[i].Trim();
+                var m = PlayerLineRegex.Match(rawLine.Trim());
+                if (!m.Success) continue;
 
-                // trailers (Co-Authored-By, Claude-Session, Signed-off-by...) don't belong in player-facing notes
-                if (line.Length == 0 || TrailerRegex.IsMatch(line))
+                var lang = m.Groups[2].Value.ToLowerInvariant();
+                var text = m.Groups[3].Value.Trim();
+
+                if (lang == "" && text.Equals("skip", StringComparison.OrdinalIgnoreCase))
                 {
-                    continue;
+                    return false;
                 }
 
-                changelog.AppendLine($"  {line}");
+                if (lang == "ru") ru.Add(text);
+                else if (lang == "en") en.Add(text);
+                else { ru.Add(text); en.Add(text); }
             }
+
+            if (ru.Count == 0 && en.Count == 0)
+            {
+                ru.Add(lines[0].Trim());
+                en.Add(lines[0].Trim());
+            }
+            else if (ru.Count == 0) ru.AddRange(en);
+            else if (en.Count == 0) en.AddRange(ru);
+
+            foreach (var line in ru) changelogRu.AppendLine($"- {line}");
+            foreach (var line in en) changelogEn.AppendLine($"- {line}");
 
             return true;
         }

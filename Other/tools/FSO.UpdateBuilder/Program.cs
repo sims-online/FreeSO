@@ -245,6 +245,8 @@ namespace FSO.UpdateBuilder
 
             ConventionalCommitsBump bump = ConventionalCommitsBump.Patch;
             var changelog = new StringBuilder();
+            var changelogRu = new StringBuilder();
+            var changelogEn = new StringBuilder();
 
             bool windowsDelta = false;
             bool macDelta = false;
@@ -326,7 +328,7 @@ namespace FSO.UpdateBuilder
 
                     foreach (var commit in newCommits)
                     {
-                        ConventionalCommits.AddToChangelog(changelog, ref bump, commit);
+                        ConventionalCommits.AddToChangelog(changelogRu, changelogEn, ref bump, commit);
                     }
 
                     newVersion = lastVersion.Value.Next(majorTarget, bump);
@@ -399,7 +401,12 @@ namespace FSO.UpdateBuilder
 
             string versionString = newVersion.ToString();
             string channel = isPrerelease ? prereleaseChannel : releaseChannel;
-            string changelogString = changelog.ToString();
+            // sims-online: one section per language; the client shows the one matching its UI language.
+            var notes = changelog.ToString().Trim();
+            var notesPrefix = notes.Length > 0 ? notes + "\n" : "";
+            string changelogString =
+                "[ru]\n" + notesPrefix + (changelogRu.Length > 0 ? changelogRu.ToString().TrimEnd() : "- Мелкие исправления.") +
+                "\n\n[en]\n" + notesPrefix + (changelogEn.Length > 0 ? changelogEn.ToString().TrimEnd() : "- Minor fixes.");
 
             Console.WriteLine($"Creating release for new version {versionString}.");
 
