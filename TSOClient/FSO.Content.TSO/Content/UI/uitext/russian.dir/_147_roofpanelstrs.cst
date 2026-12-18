@@ -1,0 +1,31 @@
+^(10;75)^		// position of flat button, in subpanel coords
+^Плоская крыша^	// tooltip
+
+^(10;51)^		// position of shallow button, in subpanel coords
+^Пологая крыша^	// tooltip
+
+^(10;26)^		// position of medium button, in subpanel coords
+^Средний наклон крыши^	// tooltip
+
+^(10;-4)^		// position of steep button, in subpanel coords
+^Крутая крыша^	// tooltip
+
+
+^(58;26)^		// position of left page, in subpanel coords
+^Предыдущая страница^	// tooltip
+
+^(254;26)^		// position of right page, in subpanel coords, in 800x600 mode
+^(437;26)^		// position of right page, in subpanel coords, in 1024x768 mode
+^Следующая страница^	// tooltip
+
+^(74;3)^		// top left of first roof pattern, in subpanel coords
+
+^Наклон крыши^
+^Наклон (крутизну) крыши можно менять: плоская, пологая, средняя и крутая. Попробуйте разные крыши и выберите ту, что лучше подходит участку. Крыши бесплатны.^
+
+^Узор крыши^
+^Узор крыши применится к участку, как только вы выберете его на панели управления.^
+
+^(10;91)^
+^Плоская крыша^
+
