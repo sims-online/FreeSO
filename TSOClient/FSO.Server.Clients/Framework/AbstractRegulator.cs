@@ -133,6 +133,11 @@ namespace FSO.Server.Clients.Framework
 
         private bool InTransition = false;
 
+        /// <summary>
+        /// sims-online: optional sink for connection state changes (the Android build sends it to logcat).
+        /// </summary>
+        public static Action<string> DebugLog;
+
         public bool SyncTransition(string newState, object data)
         {
             if (!this.States.ContainsKey(newState))
@@ -161,11 +166,13 @@ namespace FSO.Server.Clients.Framework
                     {
                         if (validator.CanTransition(oldState.Name, state.Name) == false)
                         {
+                            DebugLog?.Invoke($"{GetType().Name}: refused {oldState?.Name} -> {newState}");
                             InTransition = false;
                             return false;
                         }
                     }
 
+                    if (oldState != state) DebugLog?.Invoke($"{GetType().Name}: {oldState?.Name} -> {newState}");
                     OnBeforeTransition(oldState, state, data);
                     this.CurrentState = state;
                     if (this.OnTransition != null)
@@ -308,6 +315,7 @@ namespace FSO.Server.Clients.Framework
             }
 
             //Unhandled
+            AbstractRegulator.DebugLog?.Invoke($"{Regulator.GetType().Name}: {Name} ignored {msgType.Name}");
         }
     }
 

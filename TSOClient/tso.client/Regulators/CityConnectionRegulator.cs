@@ -167,7 +167,10 @@ namespace FSO.Client.Regulators
             AddState("ReceivedCityData").OnlyTransitionFrom("AskForCityData");
 
             AddState("Connected")
-                .OnData(typeof(ServerByePDU)).TransitionTo("Disconnected")
+                // sims-online: a bye while connected is always server-initiated (our own logout goes through
+                // "Disconnect" first), e.g. a server restart. Treating it as a clean disconnect left the game
+                // running on a dead connection with no message; handle it like a dropped connection instead.
+                .OnData(typeof(ServerByePDU)).TransitionTo("UnexpectedDisconnect")
                 .OnData(typeof(AriesDisconnected)).TransitionTo("UnexpectedDisconnect")
                 .OnlyTransitionFrom("ReceivedCharacterData", "ReceivedCityData", "Reestablished");
 
