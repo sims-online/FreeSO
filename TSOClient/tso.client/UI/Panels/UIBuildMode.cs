@@ -215,7 +215,7 @@ namespace FSO.Client.UI.Panels
                     ObjLimitLabel.CaptionStyle.Color = new Color(255, 201, 38);
                 } else {
                     var limit = LotController.vm.TSOState.ObjectLimit;
-                    ObjLimitLabel.Caption = objCount + "/" + limit + " Objects";
+                    ObjLimitLabel.Caption = objCount + "/" + limit + " " + ObjectsWord();
                     var lerp = objCount / (float)limit;
                     if (lerp < 0.5)
                         ObjLimitLabel.CaptionStyle.Color = Color.White;

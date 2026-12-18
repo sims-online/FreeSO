@@ -369,6 +369,11 @@ namespace FSO.Client.Rendering.City
             return EstTileAtPosWithScroll(m_MouseState.Position.ToVector2() / FSOEnvironment.DPIScaleFactor, null);
         }
 
+        public Vector2? GetHoverSquareAt(Point screenPos)
+        {
+            return EstTileAtPosWithScroll(screenPos.ToVector2() / FSOEnvironment.DPIScaleFactor, null);
+        }
+
 
         #region Helper Utilities
         public Vector2 EstTileAtPosWithScroll(Vector2 pos, List<Point> hits)
@@ -979,7 +984,8 @@ namespace FSO.Client.Rendering.City
 
         public void Click(Point pt, UpdateState state)
         {
-            var currentTile = GetHoverSquare(null);
+            // On touch devices there is no real mouse: Mouse.GetState() stays at (0,0), so pick the tile under the tap point.
+            var currentTile = FSOEnvironment.SoftwareKeyboard ? GetHoverSquareAt(pt) : GetHoverSquare(null);
             var curTileInt = (currentTile == null) ? new int[] { -1, -1 } : new int[] { (int)currentTile.Value.X, (int)currentTile.Value.Y };
             m_SelTile = curTileInt;
             m_VecSelTile = currentTile;
@@ -1105,7 +1111,13 @@ namespace FSO.Client.Rendering.City
                 }
 
                 m_LastMouseState = m_MouseState;
-                m_MouseState = Mouse.GetState();
+                if (FSOEnvironment.SoftwareKeyboard)
+                {
+                    // touch: follow the active finger (or keep the last tap position once it is lifted)
+                    var touch = state.MouseStates.FirstOrDefault();
+                    if (touch != null) m_MouseState = touch.MouseState;
+                }
+                else m_MouseState = Mouse.GetState();
 
                 if (HandleMouse && state.ProcessMouseEvents)
                 {

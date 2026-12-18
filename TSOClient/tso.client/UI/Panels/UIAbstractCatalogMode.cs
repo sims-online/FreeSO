@@ -18,6 +18,13 @@ namespace FSO.Client.UI.Panels
     {
         public UIImage Background;
         public UICatalog Catalog;
+
+        /// <summary>Localized word for the "N/limit objects" counter (f107 #5), English if missing.</summary>
+        protected static string ObjectsWord()
+        {
+            var word = GameFacade.Strings.GetString("f107", "5");
+            return string.IsNullOrEmpty(word) ? "Objects" : word;
+        }
         public UIObjectHolder Holder;
         public UIQueryPanel QueryPanel { get { return LotController.QueryPanel; } }
         public UILotControl LotController;
