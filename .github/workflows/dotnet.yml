@@ -234,69 +234,16 @@ jobs:
         path: tempUpdate/windows/version.json
         archive: false
 
-  # sims-online: Android APK, built against the release manifest so the app knows its version,
-  # attached to the release as sims-online-android.apk (the app links to releases/latest/download/...).
+  # sims-online: Android APK, see android.yml
   release-android:
     needs: [create-release]
-    runs-on: ubuntu-latest
     permissions:
       contents: write
-
-    steps:
-    - name: Checkout
-      uses: actions/checkout@v5
-
-    - name: Install .NET Core
-      uses: actions/setup-dotnet@v5
-      with:
-        dotnet-version: 9.0.x
-
-    - name: Install Java
-      uses: actions/setup-java@v5
-      with:
-        distribution: temurin
-        java-version: 17
-
-    - name: Install Android workload
-      run: dotnet workload install android
-
-    - name: Download Version Manifest
-      uses: actions/download-artifact@v8
-      with:
-        name: version.json
-        path: Artifacts/Manifest
-
-    - name: Building APK
-      env:
-        ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-        ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
-        ANDROID_KEY_ALIAS: simsonline
-      run: |
-        if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
-          export ANDROID_KEYSTORE="$RUNNER_TEMP/release.keystore"
-        else
-          echo "::warning::ANDROID_KEYSTORE_BASE64 is not set, the APK is signed with a debug key"
-        fi
-        # versionCode must grow with every release so the APK installs over the previous one
-        export ANDROID_VERSION_CODE=$((100 + ${{ github.run_number }}))
-        TSOClient/FSO.Android/build-apk.sh Artifacts/Manifest/version.json Artifacts/Android
-        mv Artifacts/Android/*-Signed.apk Artifacts/Android/sims-online-android.apk
-        rm -f "$RUNNER_TEMP/release.keystore"
-
-    - name: Upload APK artifact
-      uses: actions/upload-artifact@v7
-      with:
-        name: sims-online-android.apk
-        path: Artifacts/Android/sims-online-android.apk
-        archive: false
-
-    - name: Attach APK to release
-      env:
-        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      run: |
-        TAG=$(sed -n 's/.*"id"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' Artifacts/Manifest/version.json | head -1)
-        gh release upload "$TAG" Artifacts/Android/sims-online-android.apk --clobber -R "${{ github.repository }}"
+      actions: read
+    uses: ./.github/workflows/android.yml
+    with:
+      run_id: ${{ github.run_id }}
+    secrets: inherit
 
   release-msi:
     needs: [create-release]
