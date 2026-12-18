@@ -435,12 +435,14 @@ namespace FSO.Client.UI.Panels
 
         public UIButton AutoButton;
         public UILabel AutoLabel;
+        public UIButton MinusButton;
+        public UIButton PlusButton;
 
         public UIDPIScaleDialog() : base(UIDialogStyle.OK, true) {
 
             DPILabel = new UILabel();
-            DPILabel.Position = new Vector2(25, 50);
-            DPILabel.Size = new Vector2(350f, 0f);
+            DPILabel.Position = new Vector2(75, 50);
+            DPILabel.Size = new Vector2(250f, 0f);
             DPILabel.Alignment = TextAlignment.Center;
             DynamicOverlay.Add(DPILabel);
 
@@ -469,6 +471,12 @@ namespace FSO.Client.UI.Panels
                 Position = new Vector2(50, 107)
             });
 
+            // sims-online: -/+ steps (25%), easier with a finger than the thin slider
+            DynamicOverlay.Add(MinusButton = new UIButton() { Caption = "-", Position = new Vector2(25, 42), Width = 45 });
+            DynamicOverlay.Add(PlusButton = new UIButton() { Caption = "+", Position = new Vector2(330, 42), Width = 45 });
+            MinusButton.OnButtonClick += (btn) => StepDPI(-1);
+            PlusButton.OnButtonClick += (btn) => StepDPI(1);
+
             SetSize(400, 150);
 
             OKButton.OnButtonClick += (btn) =>
@@ -489,6 +497,34 @@ namespace FSO.Client.UI.Panels
             };
 
             UpdateAutoDPI();
+        }
+
+        private void StepDPI(int dir)
+        {
+            if (GlobalSettings.Default.DPIAuto)
+            {
+                // a manual step means "I want to choose myself": leave auto mode
+                GlobalSettings.Default.DPIAuto = false;
+                UpdateAutoDPI();
+            }
+            var value = Math.Max(DPISlider.MinValue, Math.Min(DPISlider.MaxValue, (float)Math.Round(DPISlider.Value) + dir));
+            if (value == DPISlider.Value) return;
+            DPISlider.Value = value;
+            DPISlider_OnChange(DPISlider);
+        }
+
+        /// <summary>
+        /// sims-online: how many screen pixels one dialog unit takes. On touch screens (Android)
+        /// the dialog used to stay at 1:1 pixels whatever the scale, which is tiny on a dense tablet
+        /// screen; now it fills about a third of the screen height. Desktop keeps the old size.
+        /// It does not depend on the current DPI scale, so the dialog doesn't jump while you change it.
+        /// </summary>
+        private float PhysicalScale()
+        {
+            if (!FSOEnvironment.SoftwareKeyboard) return 1f;
+            var b = GameFacade.Game.Window.ClientBounds;
+            var s = Math.Min(b.Width * 0.9f / Width, b.Height * 0.33f / Height);
+            return Math.Max(1f, s);
         }
 
         private void DPISlider_OnChange(UIElement element)
@@ -531,11 +567,19 @@ namespace FSO.Client.UI.Panels
 
         public override void Update(UpdateState state)
         {
-            ScaleX = 1f / FSOEnvironment.DPIScaleFactor;
-            ScaleY = 1f / FSOEnvironment.DPIScaleFactor;
-            DPILabel.Caption = (FSOEnvironment.DPIScaleFactor * 100).ToString() + "%";
+            var phys = PhysicalScale();
+            var dpi = FSOEnvironment.DPIScaleFactor;
+            ScaleX = phys / dpi;
+            ScaleY = phys / dpi;
+            DPILabel.Caption = (dpi * 100).ToString() + "%";
             base.Update(state);
-            Position = Vector2.Zero;
+            if (FSOEnvironment.SoftwareKeyboard)
+            {
+                // centre it on screen (the parent UIScreen is scaled by the DPI factor)
+                var b = GameFacade.Game.Window.ClientBounds;
+                Position = new Vector2((b.Width - Width * phys) / 2f / dpi, (b.Height - Height * phys) / 2f / dpi);
+            }
+            else Position = Vector2.Zero;
         }
     }
 }
