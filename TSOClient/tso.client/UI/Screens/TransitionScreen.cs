@@ -91,7 +91,8 @@ namespace FSO.Client.UI.Screens
             SandboxModeButton.OnButtonClick += new ButtonClickDelegate(gameplayButton_OnButtonClick);
 
             var langButton = UILanguageButton.Create();
-            langButton.Position = new Microsoft.Xna.Framework.Vector2(SandboxModeButton.X + SandboxModeButton.Width + 10, 18);
+            // below the sandbox button: beside it, it overlapped on some screens
+            langButton.Position = new Microsoft.Xna.Framework.Vector2(SandboxModeButton.X, SandboxModeButton.Y + ui.Get("mode_sandboxbtn.png").Get(gd).Height + 8);
             this.Add(langButton);
         }
 
