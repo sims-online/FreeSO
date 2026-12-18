@@ -1,5 +1,6 @@
 # sims-online: builds the Android APK against a release's version manifest and attaches it to that release
-# as sims-online-android.apk (the app links to releases/latest/download/sims-online-android.apk).
+# as sims-online-android-<tag>.apk (the app's update prompt links to the server's exact version)
+# and as sims-online-android.apk (releases/latest/download/sims-online-android.apk for new players).
 # Called by dotnet.yml after create-release; can be re-run by hand for an existing release
 # (run_id = the "Build FreeSO" run that created it).
 name: Android APK
@@ -86,5 +87,8 @@ jobs:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
         TAG=$(sed -n 's/.*"id"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' Artifacts/Manifest/version.json | head -1)
-        gh release upload "$TAG" Artifacts/Android/sims-online-android.apk --clobber -R "${{ github.repository }}"
+        # versioned name: the app's update prompt links to the exact version the server runs
+        cp Artifacts/Android/sims-online-android.apk "Artifacts/Android/sims-online-android-$TAG.apk"
+        # fixed name kept for releases/latest/download/sims-online-android.apk (newest build for new players)
+        gh release upload "$TAG" "Artifacts/Android/sims-online-android-$TAG.apk" Artifacts/Android/sims-online-android.apk --clobber -R "${{ github.repository }}"
 

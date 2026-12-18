@@ -334,3 +334,7 @@ Only use Volcanic on a server when you absolutely need to, for instance if you'r
 
 Download the new version of the app and install it over the old one:
 %s^
+
+355 ^This server is still on version %s, and you already have %s.
+
+The server is being updated right now. Try again in a few minutes.^

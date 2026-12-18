@@ -192,7 +192,28 @@ namespace FSO.Client.Controllers
         /// </summary>
         private void ShowAppDownload(FSOVersionInfo targetVersion)
         {
-            var url = FSOEnvironment.AppDownloadUrl;
+            if (IsNewerVersion(FSOVersionInfo.Current.id, targetVersion.id))
+            {
+                // The app was updated before the server: downloading cannot help, the server catches up shortly.
+                _UpdaterAlert = UIScreen.GlobalShowAlert(new UIAlertOptions()
+                {
+                    Title = GameFacade.Strings.GetString("f101", "21"),
+                    Message = GameFacade.Strings.GetString("f128", "355", [targetVersion.id, FSOVersionInfo.Current.id]),
+                    Width = 600,
+                    Buttons = new UIAlertButton[]
+                    {
+                        new UIAlertButton(UIAlertButtonType.OK, (btn) =>
+                        {
+                            UIScreen.RemoveDialog(_UpdaterAlert);
+                            Continue(false);
+                        }),
+                    }
+                }, true);
+                return;
+            }
+
+            // {0} = the exact version the server runs, so the download always matches it (not just the latest release).
+            var url = string.Format(FSOEnvironment.AppDownloadUrl, targetVersion.id);
             _UpdaterAlert = UIScreen.GlobalShowAlert(new UIAlertOptions()
             {
                 Title = GameFacade.Strings.GetString("f101", "21"),
@@ -213,6 +234,16 @@ namespace FSO.Client.Controllers
                     }),
                 }
             }, true);
+        }
+
+        /// <summary>
+        /// True if version a (e.g. "v1.2.3") is newer than version b. False if either can't be parsed.
+        /// </summary>
+        private static bool IsNewerVersion(string a, string b)
+        {
+            return System.Version.TryParse(a?.TrimStart('v', 'V'), out var va)
+                && System.Version.TryParse(b?.TrimStart('v', 'V'), out var vb)
+                && va > vb;
         }
 
         public void PromptUpdate(FSOVersionInfo targetVersion)
