@@ -1,4 +1,5 @@
-﻿using FSO.Client.UI.Controls;
+﻿using FSO.Common;
+using FSO.Client.UI.Controls;
 using FSO.Client.UI.Framework;
 using FSO.Client.UI.Panels;
 using FSO.Client.Utils;
@@ -151,6 +152,7 @@ namespace FSO.Client.UI.Screens
         private string DestPath;
         private string InstallerPath;
         private string InstallerFolderPath;
+        private bool UsedBackgroundDownload;
 
         public TSOInstallScreen() : base()
         {
@@ -159,7 +161,16 @@ namespace FSO.Client.UI.Screens
 
             GameThread.NextUpdate((state) =>
             {
-                Settings();
+                // sims-online: a background download from an earlier run (the game was closed
+                // meanwhile): pick it up instead of asking again.
+                var pending = FSOEnvironment.BackgroundDownload?.Status();
+                if (pending != null && pending.State != BackgroundDownloadState.Failed && pending.Url != null)
+                {
+                    var path = Path.GetFullPath(Path.Combine(GlobalSettings.Default.StartupPath, ".."));
+                    DestPath = path;
+                    BeginDownloadInternal(path, pending.Url);
+                }
+                else Settings();
             });
         }
 
@@ -234,6 +245,22 @@ namespace FSO.Client.UI.Screens
             DestPath = path;
             InstallerPath = installerPath;
             InstallerFolderPath = Path.Combine(DestPath, "installer");
+
+            if (FSOEnvironment.BackgroundDownload != null)
+            {
+                // sims-online: the platform downloads (Android: keeps going in the background)
+                // to a place of its own; unpack from there.
+                UsedBackgroundDownload = true;
+                var bg = new UIBackgroundDownloadDialog(GameFacade.Strings.GetString("f131", "7"), url);
+                bg.OnComplete += (ok, file) =>
+                {
+                    if (ok) InstallerPath = file;
+                    DownloadComplete(ok);
+                };
+                ActiveDialog = bg;
+                ShowDialog(bg, true);
+                return;
+            }
 
             var downloader = new UIWebDownloaderDialog(GameFacade.Strings.GetString("f131", "7"), [
                 new DownloadItem() {
@@ -354,7 +381,8 @@ namespace FSO.Client.UI.Screens
                 // Delete the installer zip, start extracting from the cab files.
                 try
                 {
-                    File.Delete(InstallerPath);
+                    if (UsedBackgroundDownload) FSOEnvironment.BackgroundDownload.Forget();
+                    else File.Delete(InstallerPath);
                 }
                 catch
                 {

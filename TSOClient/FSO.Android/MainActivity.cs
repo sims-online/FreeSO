@@ -331,6 +331,7 @@ namespace FSO.Android
                 try { StartActivity(new Intent(Intent.ActionView, global::Android.Net.Uri.Parse(url))); }
                 catch (Exception e) { global::Android.Util.Log.Warn("FreeSO", "open url: " + e.Message); }
             });
+            FSOEnvironment.BackgroundDownload = new BackgroundDownload(this);
             FSO.Files.ImageLoader.UseSoftLoad = false;
             AssemblyUtils.Entry = typeof(TSOGame).Assembly;
 

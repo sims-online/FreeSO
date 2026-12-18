@@ -61,6 +61,10 @@ namespace FSO.Common
         /// </summary>
         public static int UIInsetLeft, UIInsetTop, UIInsetRight, UIInsetBottom;
         public static Action<string> OpenUrl;
+        /// <summary>
+        /// sims-online: downloads that keep going in the background (Android). Null: the game downloads itself.
+        /// </summary>
+        public static FSO.Common.Utils.IBackgroundDownload BackgroundDownload;
         public static bool NoSound = false;
         public static int RefreshRate = 60;
 
