@@ -89,6 +89,10 @@ namespace FSO.Client.UI.Screens
             };
             this.Add(SandboxModeButton);
             SandboxModeButton.OnButtonClick += new ButtonClickDelegate(gameplayButton_OnButtonClick);
+
+            var langButton = UILanguageButton.Create();
+            langButton.Position = new Microsoft.Xna.Framework.Vector2(SandboxModeButton.X + SandboxModeButton.Width + 10, 18);
+            this.Add(langButton);
         }
 
         void gameplayButton_OnButtonClick(UIElement button)

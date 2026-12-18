@@ -349,7 +349,7 @@ namespace FSO.Client.UI.Panels.Profile
                 ProgressBar.Value = jobInformation.PromotionPercentage;
             }
             UIScreen.GlobalShowDialog(this, false);
-            this.CenterAround(UIScreen.Current, -(int)UIScreen.Current.X * 2, -(int)UIScreen.Current.Y * 2);
+            this.CenterAround(UIScreen.Current);
         }
 
         public void Destroy()

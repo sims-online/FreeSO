@@ -55,6 +55,11 @@ namespace FSO.Common
         /// and how to open that link.
         /// </summary>
         public static string AppDownloadUrl;
+        /// <summary>
+        /// sims-online: distance in pixels between the screen edges and the UI (phones: rounded corners, camera cutout).
+        /// The game world still covers the whole screen.
+        /// </summary>
+        public static int UIInsetLeft, UIInsetTop, UIInsetRight, UIInsetBottom;
         public static Action<string> OpenUrl;
         public static bool NoSound = false;
         public static int RefreshRate = 60;

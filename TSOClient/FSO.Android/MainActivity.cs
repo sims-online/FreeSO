@@ -248,6 +248,44 @@ namespace FSO.Android
             }
         }
 
+        /// <summary>
+        /// Keeps the UI off the rounded corners and the camera cutout (the world still fills the screen).
+        /// Symmetric left/right, since landscape can flip 180 degrees and move the cutout to the other side.
+        /// </summary>
+        private void SetUIInsets(int width, int height)
+        {
+            int side = (int)(width * 0.02f), bottom = (int)(height * 0.015f), top = 0;
+            try
+            {
+                if (Build.VERSION.SdkInt >= BuildVersionCodes.R)
+                {
+                    var insets = WindowManager.MaximumWindowMetrics.WindowInsets;
+                    var cut = insets.DisplayCutout;
+                    if (cut != null)
+                    {
+                        side = Math.Max(side, Math.Max(cut.SafeInsetLeft, cut.SafeInsetRight));
+                        bottom = Math.Max(bottom, cut.SafeInsetBottom);
+                        top = Math.Max(top, cut.SafeInsetTop);
+                    }
+                    if (Build.VERSION.SdkInt >= BuildVersionCodes.S)
+                    {
+                        int radius = 0;
+                        foreach (var pos in new[] { RoundedCornerPosition.TopLeft, RoundedCornerPosition.TopRight,
+                            RoundedCornerPosition.BottomLeft, RoundedCornerPosition.BottomRight })
+                            radius = Math.Max(radius, insets.GetRoundedCorner((int)pos)?.Radius ?? 0);
+                        // a UI corner placed this far in clears a corner arc of this radius
+                        side = Math.Max(side, (int)(radius * 0.45f));
+                        bottom = Math.Max(bottom, (int)(radius * 0.3f));
+                    }
+                }
+            }
+            catch (Exception e) { global::Android.Util.Log.Warn("FreeSO", "insets: " + e.Message); }
+            FSOEnvironment.UIInsetLeft = FSOEnvironment.UIInsetRight = side;
+            FSOEnvironment.UIInsetBottom = bottom;
+            FSOEnvironment.UIInsetTop = top;
+            global::Android.Util.Log.Info("FreeSO", $"ui insets: side={side} top={top} bottom={bottom} screen={width}x{height}");
+        }
+
         private void RunGame(string root)
         {
             Started = true;
@@ -263,6 +301,7 @@ namespace FSO.Android
             var scale = Math.Max(1f, Math.Min(width / 1024f, height / 600f));
             scale = MathF.Floor(scale * 4) / 4;
             NativeWindow.GetDisplayInfo = (ptr) => new FSODisplayInfo(scale, 60);
+            SetUIInsets(width, height);
 
             var tsoDir = Path.Combine(root, "TSO", "TSOClient") + "/";
             FSOEnvironment.ContentDir = "Content/";

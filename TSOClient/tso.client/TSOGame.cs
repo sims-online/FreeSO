@@ -179,6 +179,7 @@ namespace FSO.Client
 
             uiLayer.SpriteBatch.ResizeBuffer(GlobalSettings.Default.GraphicsWidth, GlobalSettings.Default.GraphicsHeight);
             uiLayer.CurrentUIScreen.ScaleX = uiLayer.CurrentUIScreen.ScaleY = FSOEnvironment.DPIScaleFactor;
+            uiLayer.CurrentUIScreen.ApplyInset();
             GlobalSettings.Default.GraphicsWidth = (int)(width / FSOEnvironment.DPIScaleFactor);
             GlobalSettings.Default.GraphicsHeight = (int)(height / FSOEnvironment.DPIScaleFactor);
             uiLayer.CurrentUIScreen.GameResized();
@@ -325,6 +326,7 @@ namespace FSO.Client
             FSO.SimAntics.VMAvatar.MissingIconProvider = FSO.Client.UI.Model.UIIconCache.GetObject;
             FSO.SimAntics.VM.TestBinding = "Value";
 
+            ContentStrings.LoadObjectTranslation();
             FSO.Content.Content.InitBasic(GlobalSettings.Default.StartupPath, GraphicsDevice);
             //VMContext.InitVMConfig();
             base.Initialize();

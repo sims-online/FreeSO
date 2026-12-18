@@ -113,6 +113,10 @@ namespace FSO.Client.UI.Screens
             };
             this.Add(gameplayButton);
             gameplayButton.OnButtonClick += new ButtonClickDelegate(gameplayButton_OnButtonClick);
+
+            var langButton = UILanguageButton.Create();
+            langButton.Position = new Microsoft.Xna.Framework.Vector2(gameplayButton.X + gameplayButton.Width + 10, 18);
+            this.Add(langButton);
             
             Regulator.OnError += AuthRegulator_OnError;
             Regulator.OnTransition += AuthRegulator_OnTransition;

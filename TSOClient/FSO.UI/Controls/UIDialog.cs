@@ -107,6 +107,8 @@ namespace FSO.Client.UI.Controls
 
             var topLeft =
                 element.LocalPoint(new Microsoft.Xna.Framework.Vector2(bounds.X, bounds.Y));
+            // sims-online: back into the screen's coordinates (the screen may be offset by the UI inset)
+            topLeft = GameFacade.Screens.CurrentUIScreen.GlobalPoint(topLeft);
 
             this.X = offsetX + topLeft.X + ((bounds.Width - this.Width) / 2);
             this.Y = offsetY + topLeft.Y + ((bounds.Height - this.Height) / 2);

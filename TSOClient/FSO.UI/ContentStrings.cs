@@ -41,6 +41,16 @@ namespace FSO.Client.GameContent
                 Load("UIText", Path.Combine(fsodir, "english.dir"));
         }
 
+        /// <summary>
+        /// sims-online: loads translations of the game's object strings (pie menu, actions, dialogs).
+        /// Must run before game content is loaded.
+        /// </summary>
+        public static void LoadObjectTranslation()
+        {
+            var lang = (GlobalSettings.Default.UILanguage ?? GlobalSettings.Default.CurrentLang ?? "english").ToLowerInvariant();
+            if (lang != "english") STRTranslation.Load(Path.Combine("Content/Translations", lang + ".tsv"));
+        }
+
         public string this[string dir, string table, string id]
         {
             get

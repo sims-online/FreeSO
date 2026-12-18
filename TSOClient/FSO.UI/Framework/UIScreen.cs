@@ -10,6 +10,16 @@ namespace FSO.Client.UI.Framework
         public UIScreen() : base()
         {
             ScaleX = ScaleY = FSOEnvironment.DPIScaleFactor;
+            ApplyInset();
+        }
+
+        /// <summary>
+        /// sims-online: keeps the UI away from the screen edges by FSOEnvironment.UIInset* pixels.
+        /// </summary>
+        public void ApplyInset()
+        {
+            X = FSOEnvironment.UIInsetLeft;
+            Y = FSOEnvironment.UIInsetTop;
         }
 
         public virtual void OnShow()
@@ -33,7 +43,7 @@ namespace FSO.Client.UI.Framework
         {
             var alert = new UIAlert(options);
             GlobalShowDialog(alert, modal, focus);
-            alert.CenterAround(UIScreen.Current, -(int)UIScreen.Current.X * 2, -(int)UIScreen.Current.Y * 2);
+            alert.CenterAround(UIScreen.Current);
             return alert;
         }
 
@@ -57,7 +67,7 @@ namespace FSO.Client.UI.Framework
 
             if (dialog.Dialog is UIDialog)
             {
-                ((UIDialog)dialog.Dialog).CenterAround(UIScreen.Current, -(int)UIScreen.Current.X * 2, -(int)UIScreen.Current.Y * 2);
+                ((UIDialog)dialog.Dialog).CenterAround(UIScreen.Current);
             }
         }
 
@@ -104,7 +114,7 @@ namespace FSO.Client.UI.Framework
         {
             get
             {
-                return GlobalSettings.Default.GraphicsWidth;
+                return GlobalSettings.Default.GraphicsWidth - (int)((FSOEnvironment.UIInsetLeft + FSOEnvironment.UIInsetRight) / FSOEnvironment.DPIScaleFactor);
             }
         }
 
@@ -112,7 +122,7 @@ namespace FSO.Client.UI.Framework
         {
             get
             {
-                return GlobalSettings.Default.GraphicsHeight;
+                return GlobalSettings.Default.GraphicsHeight - (int)((FSOEnvironment.UIInsetTop + FSOEnvironment.UIInsetBottom) / FSOEnvironment.DPIScaleFactor);
             }
         }
     }

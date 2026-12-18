@@ -183,8 +183,7 @@ namespace FSO.Client.UI.Panels
             this.World = World;
 
             ActiveEntity = vm.Entities.FirstOrDefault(x => x is VMAvatar);
-            MouseEvt = this.ListenForMouse(new Microsoft.Xna.Framework.Rectangle(0, 0, 
-                GlobalSettings.Default.GraphicsWidth, GlobalSettings.Default.GraphicsHeight), OnMouse);
+            MouseEvt = this.ListenForMouse(FullScreenRect(), OnMouse);
 
             Queue = new UIInteractionQueue(ActiveEntity, vm);
             this.Add(Queue);
@@ -257,8 +256,7 @@ namespace FSO.Client.UI.Panels
         public override void GameResized()
         {
             base.GameResized();
-            MouseEvt.Region.Width = GlobalSettings.Default.GraphicsWidth;
-            MouseEvt.Region.Height = GlobalSettings.Default.GraphicsHeight;
+            MouseEvt.Region = FullScreenRect();
 
             SetupQuery();
         }
@@ -570,8 +568,8 @@ namespace FSO.Client.UI.Panels
                                 HITVM.Get().PlaySoundEvent(UISounds.PieMenuAppear);
                                 PieMenu = new UIPieMenu(menu, obj, ActiveEntity, this);
                                 this.Add(PieMenu);
-                                PieMenu.X = state.MouseState.X / FSOEnvironment.DPIScaleFactor;
-                                PieMenu.Y = state.MouseState.Y / FSOEnvironment.DPIScaleFactor;
+                                // sims-online: through the screen transform, the UI may be inset from the screen edges
+                                PieMenu.Position = GlobalPoint(new Vector2(state.MouseState.X, state.MouseState.Y));
                                 PieMenu.UpdateHeadPosition(state.MouseState.X, state.MouseState.Y);
                             } else
                             {
@@ -621,7 +619,17 @@ namespace FSO.Client.UI.Panels
 
         public override Rectangle GetBounds()
         {
-            return new Rectangle(0, 0, GlobalSettings.Default.GraphicsWidth, GlobalSettings.Default.GraphicsHeight);
+            return FullScreenRect();
+        }
+
+        /// <summary>
+        /// sims-online: the whole screen in this control's coordinates, including the UI inset area.
+        /// </summary>
+        private static Rectangle FullScreenRect()
+        {
+            var scale = FSOEnvironment.DPIScaleFactor;
+            return new Rectangle((int)(-FSOEnvironment.UIInsetLeft / scale), (int)(-FSOEnvironment.UIInsetTop / scale),
+                GlobalSettings.Default.GraphicsWidth, GlobalSettings.Default.GraphicsHeight);
         }
 
         public Point GetScaledPoint(Point TapPoint)

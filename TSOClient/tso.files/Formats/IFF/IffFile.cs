@@ -296,6 +296,7 @@ namespace FSO.Files.Formats.IFF
                         {
                             chunk.Read(this, stream);
                             chunk.ChunkData = null;
+                            if (STRTranslation.Active && chunk is STR str) STRTranslation.Apply(str);
                             chunk.ChunkProcessed = true;
                         }
                     }
