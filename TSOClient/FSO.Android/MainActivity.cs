@@ -266,14 +266,14 @@ namespace FSO.Android
 
             var tsoDir = Path.Combine(root, "TSO", "TSOClient") + "/";
             FSOEnvironment.ContentDir = "Content/";
-            FSOEnvironment.GFXContentDir = "Content/iOS/"; // GLES shaders
+            FSOEnvironment.GFXContentDir = "Content/OGL/"; // desktop GL shaders: MonoGame GLSL runs on GLES 3; the "iOS" set is outdated
             FSOEnvironment.UserDir = root;
             FSOEnvironment.Linux = true;
             FSOEnvironment.DirectX = false;
             FSOEnvironment.SoftwareKeyboard = true;
             FSOEnvironment.SoftwareDepth = true;
             FSOEnvironment.UseMRT = false;
-            FSOEnvironment.GLVer = 2;
+            FSOEnvironment.GLVer = 3;
             FSOEnvironment.Enable3D = true;
             FSOEnvironment.EnableNPOTMip = false;
             FSOEnvironment.TexCompress = false;

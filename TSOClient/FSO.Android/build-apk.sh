@@ -17,6 +17,8 @@ dotnet publish "$TSOCLIENT/FSO.Unix" -c Release -r linux-x64 --self-contained -o
 mkdir -p "$WORK/pack" "$HERE/Assets"
 cp -r "$WORK/linux/Content" "$WORK/pack/Content"
 cp "$VERSION_JSON" "$WORK/pack/version.json"
+# desktop GL effects -> GLSL ES compatible (see patch-gles-shaders.py)
+python3 -I "$HERE/patch-gles-shaders.py" "$WORK/pack/Content/OGL/Effects"
 rm -f "$HERE/Assets/content.zip"
 (cd "$WORK/pack" && zip -q -r -9 "$HERE/Assets/content.zip" Content version.json)
 ls -l "$HERE/Assets/content.zip"
