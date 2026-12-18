@@ -74,7 +74,7 @@ namespace FSO.Client.UI.Hints
         {
             Vector2? sizeBefore = null;
             if (LastHint != null) sizeBefore = Size;
-            Caption = hint.Title + " (" + (HintNumber+1) + " of " + Hints.Count + ")";
+            Caption = hint.Title + " (" + (HintNumber+1) + "/" + Hints.Count + ")";
             Body = hint.Body;
 
             if (hint != LastHint)

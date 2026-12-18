@@ -58,7 +58,7 @@ namespace FSO.Client.UI.Panels
             {
                 //need a button to initiate chat history
                 var btn = new UIButton();
-                btn.Caption = "Chat";
+                btn.Caption = GameFacade.Strings.GetString("f113", "9");
                 btn.Position = new Vector2(10, 10);
                 btn.OnButtonClick += (state) =>
                 {

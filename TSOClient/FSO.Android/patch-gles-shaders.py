@@ -25,6 +25,7 @@ PRECISION_NEW = ("\r\n#ifdef GL_FRAGMENT_PRECISION_HIGH\r\nprecision highp float
                  "precision mediump float;\r\n#endif\r\n")
 DERIV = "#extension GL_OES_standard_derivatives : enable"
 # #extension must precede all non-preprocessor tokens in GLSL ES, so enable at the very top
+FRAG_DEPTH_EXT = "#ifdef GL_EXT_frag_depth\r\n#extension GL_EXT_frag_depth : enable\r\n#endif\r\n"
 LOD_EXT = "#ifdef GL_EXT_shader_texture_lod\r\n#extension GL_EXT_shader_texture_lod : enable\r\n#endif\r\n"
 
 
@@ -75,6 +76,18 @@ def patch_glsl(code, is_vertex):
     text = re.sub(r'^#elif (GL_\w+)\s*$', r'#elif defined(\1)', text, flags=re.M)
     if not is_vertex:
         text = text.replace(PRECISION_OLD, PRECISION_NEW, 1)
+        # GLSL ES 1.00 has a single draw buffer: gl_FragData[1+] does not compile. The second (MRT depth)
+        # output is only used on desktop (UseMRT is off on Android), so write it to a dummy instead.
+        text = re.sub(r'^#define (ps_oC[1-9]) gl_FragData\[[1-9]\]\s*$',
+                      lambda m: f"vec4 {m.group(1)}_unused;\r\n#define {m.group(1)} {m.group(1)}_unused\r",
+                      text, flags=re.M)
+        # gl_FragDepth is not in GLSL ES 1.00: use GL_EXT_frag_depth when the driver has it, else drop the write
+        if re.search(r'^#define ps_oDepth gl_FragDepth\s*$', text, flags=re.M):
+            text = re.sub(r'^#define ps_oDepth gl_FragDepth\s*$',
+                          "#ifdef GL_EXT_frag_depth\r\n#define ps_oDepth gl_FragDepthEXT\r\n#else\r\n"
+                          "float ps_oDepth_unused;\r\n#define ps_oDepth ps_oDepth_unused\r\n#endif\r",
+                          text, flags=re.M)
+            text = FRAG_DEPTH_EXT + text
         if DERIV not in text and re.search(r'\b(dFdx|dFdy|fwidth)\b', text):
             text = DERIV + "\r\n" + text
     return text.encode('ascii'), text != orig
