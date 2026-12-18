@@ -172,6 +172,65 @@ namespace FSO.Android
             Console.SetError(new LogcatWriter());
         }
 
+        public override bool DispatchTouchEvent(MotionEvent e)
+        {
+            if (e.ActionMasked == MotionEventActions.Down)
+            {
+                try
+                {
+                    var g = GameFacade.Game;
+                    var pp = g?.GraphicsDevice?.PresentationParameters;
+                    global::Android.Util.Log.Info("FreeSO", $"touch: raw={e.GetX():0}x{e.GetY():0} " +
+                        $"panel={Microsoft.Xna.Framework.Input.Touch.TouchPanel.DisplayWidth}x{Microsoft.Xna.Framework.Input.Touch.TouchPanel.DisplayHeight} " +
+                        $"backbuffer={pp?.BackBufferWidth}x{pp?.BackBufferHeight} viewport={g?.GraphicsDevice?.Viewport.Width}x{g?.GraphicsDevice?.Viewport.Height} " +
+                        $"client={g?.Window.ClientBounds} dpi={FSOEnvironment.DPIScaleFactor} gfx={GlobalSettings.Default.GraphicsWidth}x{GlobalSettings.Default.GraphicsHeight} " +
+                        $"view={(Window.DecorView.Width)}x{(Window.DecorView.Height)}");
+                }
+                catch (Exception ex) { global::Android.Util.Log.Info("FreeSO", "touch log failed: " + ex.Message); }
+            }
+            return base.DispatchTouchEvent(e);
+        }
+
+        /// <summary>
+        /// Immersive fullscreen: hide status/navigation bars and the tablet taskbar. Otherwise MonoGame
+        /// letterboxes the back buffer around the taskbar and touches land off-target.
+        /// </summary>
+        private void HideSystemBars()
+        {
+            try { HideSystemBarsCore(); }
+            catch (Exception e) { global::Android.Util.Log.Warn("FreeSO", "hide system bars: " + e.Message); }
+        }
+
+        private void HideSystemBarsCore()
+        {
+            if (Window.PeekDecorView() == null) return; // not created yet; OnWindowFocusChanged retries
+            if (Build.VERSION.SdkInt >= BuildVersionCodes.P)
+                Window.Attributes.LayoutInDisplayCutoutMode = LayoutInDisplayCutoutMode.ShortEdges;
+            if (Build.VERSION.SdkInt >= BuildVersionCodes.R)
+            {
+                Window.SetDecorFitsSystemWindows(false);
+                var c = Window.InsetsController;
+                if (c != null)
+                {
+                    c.Hide(WindowInsets.Type.SystemBars());
+                    c.SystemBarsBehavior = (int)WindowInsetsControllerBehavior.ShowTransientBarsBySwipe;
+                }
+            }
+            else
+            {
+#pragma warning disable CA1422
+                Window.DecorView.SystemUiVisibility = (StatusBarVisibility)(SystemUiFlags.ImmersiveSticky | SystemUiFlags.Fullscreen |
+                    SystemUiFlags.HideNavigation | SystemUiFlags.LayoutFullscreen | SystemUiFlags.LayoutHideNavigation | SystemUiFlags.LayoutStable);
+#pragma warning restore CA1422
+            }
+        }
+
+        public override void OnWindowFocusChanged(bool hasFocus)
+        {
+            base.OnWindowFocusChanged(hasFocus);
+            if (hasFocus) HideSystemBars();
+        }
+
         protected override void OnCreate(Bundle bundle)
         {
             base.OnCreate(bundle);
@@ -244,6 +303,7 @@ namespace FSO.Android
             var game = new TSOGame();
             game.Components.Add(new Heartbeat(game));
             SetContentView((View)game.Services.GetService(typeof(View)));
+            HideSystemBars();
             game.Run();
         }
 
