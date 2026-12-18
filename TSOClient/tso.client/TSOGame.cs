@@ -47,6 +47,7 @@ namespace FSO.Client
 
             GameFacade.Game = this;
             //if (GameFacade.DirectX) TimedReferenceController.SetMode(CacheType.PERMANENT);
+            if (FSOEnvironment.CreateContentManager != null) Content = FSOEnvironment.CreateContentManager(Services);
             Content.RootDirectory = FSOEnvironment.GFXContentDir;
             Graphics.SynchronizeWithVerticalRetrace = true;
 

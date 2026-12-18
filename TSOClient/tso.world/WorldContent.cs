@@ -17,7 +17,7 @@ namespace FSO.LotView
 
         public static void Init(GameServiceContainer serviceContainer, string rootDir)
         {
-            ContentManager = new ContentManager(serviceContainer);
+            ContentManager = FSOEnvironment.CreateContentManager?.Invoke(serviceContainer) ?? new ContentManager(serviceContainer);
             ContentManager.RootDirectory = rootDir;
 
             LoadEffects(false);

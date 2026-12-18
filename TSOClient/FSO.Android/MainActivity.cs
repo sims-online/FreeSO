@@ -27,26 +27,17 @@ namespace FSO.Android
         MainLauncher = true,
         Icon = "@mipmap/appicon",
         Theme = "@android:style/Theme.NoTitleBar.Fullscreen",
-        AlwaysRetainTaskState = true,
-        LaunchMode = LaunchMode.SingleInstance,
-        ScreenOrientation = ScreenOrientation.SensorLandscape,
-        ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.Keyboard | ConfigChanges.KeyboardHidden |
-                               ConfigChanges.ScreenSize | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.UiMode)]
-    public class MainActivity : Microsoft.Xna.Framework.AndroidGameActivity
+        ScreenOrientation = ScreenOrientation.SensorLandscape)]
+    public class MainActivity : Activity
     {
-        private static string CrashFile => Path.Combine(Application.Context.FilesDir.AbsolutePath, "crash.txt");
-        private static bool Started;
+        internal static string CrashFile => Path.Combine(Application.Context.FilesDir.AbsolutePath, "crash.txt");
         private TextView Status;
 
         protected override void OnCreate(Bundle bundle)
         {
             base.OnCreate(bundle);
             Window.AddFlags(WindowManagerFlags.Fullscreen | WindowManagerFlags.KeepScreenOn);
-
-            AppDomain.CurrentDomain.UnhandledException += (s, e) => WriteCrash(e.ExceptionObject?.ToString());
-            AndroidEnvironment.UnhandledExceptionRaiser += (s, e) => WriteCrash(e.Exception?.ToString());
-
-            if (Started) return;
+            GameActivity.HookCrashes();
 
             Status = new TextView(this) { Text = "Sims Online", TextSize = 18, Gravity = GravityFlags.Center };
             Status.SetPadding(40, 40, 40, 40);
@@ -87,7 +78,7 @@ namespace FSO.Android
                 .Show();
         }
 
-        private static void WriteCrash(string text)
+        internal static void WriteCrash(string text)
         {
             try
             {
@@ -105,7 +96,12 @@ namespace FSO.Android
                 {
                     var root = Path.Combine(FilesDir.AbsolutePath, "fso");
                     ExtractContent(root);
-                    RunOnUiThread(() => RunGame(root));
+                    RunOnUiThread(() =>
+                    {
+                        // MonoGame expects the game to be created in its activity's OnCreate.
+                        StartActivity(new Intent(this, typeof(GameActivity)));
+                        Finish();
+                    });
                 }
                 catch (Exception e)
                 {
@@ -149,6 +145,49 @@ namespace FSO.Android
             }
             File.WriteAllText(stampFile, stamp);
         }
+    }
+
+    /// <summary>
+    /// The game itself. Created only after MainActivity has unpacked the content.
+    /// </summary>
+    [Activity(Label = "Sims Online",
+        Theme = "@android:style/Theme.NoTitleBar.Fullscreen",
+        AlwaysRetainTaskState = true,
+        LaunchMode = LaunchMode.SingleTask,
+        ScreenOrientation = ScreenOrientation.SensorLandscape,
+        ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.Keyboard | ConfigChanges.KeyboardHidden |
+                               ConfigChanges.ScreenSize | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.UiMode)]
+    public class GameActivity : Microsoft.Xna.Framework.AndroidGameActivity
+    {
+        private static bool Started;
+        private static bool Hooked;
+
+        internal static void HookCrashes()
+        {
+            if (Hooked) return;
+            Hooked = true;
+            AppDomain.CurrentDomain.UnhandledException += (s, e) => MainActivity.WriteCrash(e.ExceptionObject?.ToString());
+            AndroidEnvironment.UnhandledExceptionRaiser += (s, e) => MainActivity.WriteCrash(e.Exception?.ToString());
+            Console.SetOut(new LogcatWriter());
+            Console.SetError(new LogcatWriter());
+        }
+
+        protected override void OnCreate(Bundle bundle)
+        {
+            base.OnCreate(bundle);
+            Window.AddFlags(WindowManagerFlags.Fullscreen | WindowManagerFlags.KeepScreenOn);
+            HookCrashes();
+            if (Started) return;
+            try
+            {
+                RunGame(Path.Combine(FilesDir.AbsolutePath, "fso"));
+            }
+            catch (Exception e)
+            {
+                MainActivity.WriteCrash(e.ToString());
+                throw;
+            }
+        }
 
         private void RunGame(string root)
         {
@@ -184,6 +223,7 @@ namespace FSO.Android
             FSOEnvironment.GameThread = Thread.CurrentThread;
             FSOEnvironment.MissingTSO = !File.Exists(Path.Combine(tsoDir, "tuning.dat"));
             FSOEnvironment.TextInputPrompt = PromptText;
+            FSOEnvironment.CreateContentManager = (services) => new FileContentManager(services);
             FSO.Files.ImageLoader.UseSoftLoad = false;
             AssemblyUtils.Entry = typeof(TSOGame).Assembly;
 
@@ -202,6 +242,7 @@ namespace FSO.Android
             GameFacade.DirectX = false;
             World.DirectX = false;
             var game = new TSOGame();
+            game.Components.Add(new Heartbeat(game));
             SetContentView((View)game.Services.GetService(typeof(View)));
             game.Run();
         }
@@ -246,5 +287,64 @@ namespace FSO.Android
             using var image = Image.LoadPixelData<Rgba32>(data, width, height);
             image.Save(str, new PngEncoder());
         }
+    }
+
+    /// <summary>Loads .xnb content from the unpacked files (relative to the current directory), not from APK assets.</summary>
+    internal class FileContentManager : Microsoft.Xna.Framework.Content.ContentManager
+    {
+        public FileContentManager(IServiceProvider services) : base(services) { }
+        protected override Stream OpenStream(string assetName)
+        {
+            var path = Path.GetFullPath(Path.Combine(RootDirectory, assetName + ".xnb"));
+            // a few shaders have no GLES2 ("...iOS") variant: fall back to the plain one
+            if (!File.Exists(path) && assetName.EndsWith("iOS"))
+            {
+                var plain = Path.GetFullPath(Path.Combine(RootDirectory, assetName[..^3] + ".xnb"));
+                if (File.Exists(plain)) path = plain;
+            }
+            try
+            {
+                return File.OpenRead(path);
+            }
+            catch (Exception e)
+            {
+                throw new Microsoft.Xna.Framework.Content.ContentLoadException("Could not load " + path, e);
+            }
+        }
+    }
+
+    /// <summary>Sends Console output (FreeSO's own log) to logcat, tag FreeSO.</summary>
+    internal class LogcatWriter : TextWriter
+    {
+        private readonly System.Text.StringBuilder Line = new();
+        public override System.Text.Encoding Encoding => System.Text.Encoding.UTF8;
+        public override void Write(char value)
+        {
+            lock (Line)
+            {
+                if (value == '\n') { global::Android.Util.Log.Info("FreeSO", Line.ToString()); Line.Clear(); }
+                else if (value != '\r') Line.Append(value);
+            }
+        }
+        public override void Write(string value) { if (value != null) foreach (var c in value) Write(c); }
+        public override void WriteLine(string value) { Write(value); Write('\n'); }
+    }
+
+    /// <summary>Logs update/draw counts every 5 seconds, so a stalled start shows up in logcat.</summary>
+    internal class Heartbeat : Microsoft.Xna.Framework.DrawableGameComponent
+    {
+        private int Updates, Draws;
+        private DateTime Next = DateTime.UtcNow;
+        public Heartbeat(Microsoft.Xna.Framework.Game game) : base(game) { DrawOrder = int.MaxValue; }
+        public override void Update(Microsoft.Xna.Framework.GameTime gameTime)
+        {
+            Updates++;
+            if (DateTime.UtcNow < Next) return;
+            Next = DateTime.UtcNow.AddSeconds(5);
+            var screen = GameFacade.Screens?.CurrentUIScreen?.GetType().Name ?? "none";
+            global::Android.Util.Log.Info("FreeSO", $"heartbeat: updates={Updates} draws={Draws} screen={screen} " +
+                $"viewport={GraphicsDevice?.Viewport.Width}x{GraphicsDevice?.Viewport.Height}");
+        }
+        public override void Draw(Microsoft.Xna.Framework.GameTime gameTime) { Draws++; }
     }
 }

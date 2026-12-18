@@ -40,6 +40,11 @@ namespace FSO.Common
         /// callback with new text (null if cancelled) and whether Enter should be pressed after it).
         /// </summary>
         public static Action<string, bool, bool, Action<string, bool>> TextInputPrompt;
+        /// <summary>
+        /// sims-online: platform override for XNA content managers. On Android MonoGame only reads
+        /// content from APK assets, but our content is unpacked to app storage.
+        /// </summary>
+        public static Func<IServiceProvider, Microsoft.Xna.Framework.Content.ContentManager> CreateContentManager;
         public static bool NoSound = false;
         public static int RefreshRate = 60;
 
