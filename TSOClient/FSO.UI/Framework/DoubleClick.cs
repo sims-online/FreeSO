@@ -7,7 +7,7 @@ namespace FSO.Client.UI.Framework
 {
     public class DoubleClick
     {
-        private const int MOUSE_DRIFT_TOLERANCE = 10;
+        private const int MOUSE_DRIFT_TOLERANCE = 30; // sims-online: was 10, too tight for finger double-taps
 
         private long LastClick;
         private Point LastMousePosition;

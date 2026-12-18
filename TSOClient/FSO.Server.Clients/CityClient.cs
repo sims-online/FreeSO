@@ -5,6 +5,12 @@ using RestSharp;
 
 namespace FSO.Server.Clients
 {
+    public class ShardSelectorException : System.Exception
+    {
+        public string Code;
+        public ShardSelectorException(string code, string message) : base(message) { Code = code; }
+    }
+
     public class CityClient : AbstractHttpClient
     {
         public CityClient(string baseUrl) : base(baseUrl)
@@ -23,6 +29,14 @@ namespace FSO.Server.Clients
             if (response.StatusCode != System.Net.HttpStatusCode.OK)
             {
                 throw new Exception("Unknown error during ShardSelectorServlet");
+            }
+
+            // sims-online: the server answers refusals (banned, maintenance...) with an
+            // <Error-Message>; surface its code instead of failing to parse it silently.
+            if (response.Content != null && response.Content.Contains("<Error-Message"))
+            {
+                var error = XMLUtils.Parse<XMLErrorMessage>(response.Content);
+                throw new ShardSelectorException(error.Code, error.Message);
             }
 
             return XMLUtils.Parse<ShardSelectorServletResponse>(response.Content);

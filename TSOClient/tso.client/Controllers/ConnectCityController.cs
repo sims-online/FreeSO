@@ -41,6 +41,23 @@ namespace FSO.Client.Controllers
 
         private void CityConnectionRegulator_OnError(object data)
         {
+            var ex = data as Exception;
+            while (ex != null && !(ex is FSO.Server.Clients.ShardSelectorException) && ex.InnerException != null) ex = ex.InnerException;
+            if (ex is FSO.Server.Clients.ShardSelectorException sse)
+            {
+                // sims-online: tell the player why (banned, maintenance...) instead of silently
+                // returning to sim select. FatalError disconnects once they press OK.
+                string msg;
+                switch (sse.Code)
+                {
+                    case "506": msg = GameFacade.Strings.GetString("210", "31 150"); break; // banned
+                    case "507": msg = GameFacade.Strings.GetString("210", "36 301"); break; // maintenance
+                    case "503": msg = GameFacade.Strings.GetString("210", "15"); break; // city unavailable
+                    default: msg = GameFacade.Strings.GetString("210", "17"); break;
+                }
+                GameThread.NextUpdate(x => FSOFacade.Controller.FatalError(GameFacade.Strings.GetString("210", "21"), msg));
+                return;
+            }
             onError();
         }
 

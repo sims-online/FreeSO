@@ -228,11 +228,34 @@ namespace FSO.Client.UI.Screens
 
                 /** Error message intended for the user **/
                 UIAlertOptions Options = new UIAlertOptions();
-                Options.Message = errorMsg.Message;
-                Options.Title = errorMsg.Title;
+                Options.Message = LocalizeAuthError(errorMsg.Message);
+                Options.Title = errorMsg.Title == "Error" ? GameFacade.Strings.GetString("210", "21") : errorMsg.Title;
                 Options.Buttons = errorMsg.Buttons;
                 LastAlert = GlobalShowAlert(Options, true);
             }
+        }
+
+        // sims-online: the auth server answers "INV-150;English text". Show the matching
+        // line of string table 210 (rows 24-37 are keyed by these codes) in the UI language.
+        private static readonly System.Collections.Generic.Dictionary<string, string> AuthErrorRows =
+            new System.Collections.Generic.Dictionary<string, string>
+            {
+                // keys as ContentStrings reads them: "<row> <code>"
+                { "020", "25 020" }, { "110", "26 110" }, { "120", "27 120" }, { "121", "28 121" }, { "122", "29 122" },
+                { "123", "30 123" }, { "150", "31 150" }, { "160", "32 160" }, { "300", "35 300" }, { "301", "36 301" }, { "302", "37 302" },
+            };
+
+        private static string LocalizeAuthError(string message)
+        {
+            if (message == null) return message;
+            var m = System.Text.RegularExpressions.Regex.Match(message, @"^INV-(\d+);(.*)$", System.Text.RegularExpressions.RegexOptions.Singleline);
+            if (!m.Success) return message;
+            if (AuthErrorRows.TryGetValue(m.Groups[1].Value, out var row))
+            {
+                var text = GameFacade.Strings.GetString("210", row);
+                if (!string.IsNullOrEmpty(text)) return text;
+            }
+            return m.Groups[2].Value; // e.g. INV-170 (login locked for N minutes): server text without the code
         }
 
         /// <summary>
