@@ -89,6 +89,7 @@ namespace FSO.Client.UI.Panels
         public bool LiveMode = true;
         public bool PanelActive = false;
         public UILotControlTouchHelper Touch;
+        public UITouchHoldActions TouchHoldActions;
 
         public UIObjectHolder ObjectHolder;
         public UIQueryPanel QueryPanel;
@@ -202,6 +203,8 @@ namespace FSO.Client.UI.Panels
             vm.OnGenericVMEvent += Vm_OnGenericVMEvent;
             vm.OnDialog += vm_OnDialog;
             vm.OnBreakpoint += Vm_OnBreakpoint;
+
+            if (UITouchHoldActions.Enabled) Add(TouchHoldActions = new UITouchHoldActions(this));
 
             Cheats = new UICheatHandler(this);
             this.Add(Cheats);

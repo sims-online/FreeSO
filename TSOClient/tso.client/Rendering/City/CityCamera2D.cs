@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using Microsoft.Xna.Framework;
 using FSO.Client.UI.Framework;
 using FSO.Common;
@@ -65,6 +66,13 @@ namespace FSO.Client.Rendering.City
         private float m_ScrollSpeed;
         private Vector2 m_MouseStart;
         private bool WasRMBDown;
+
+        // sims-online: touch panning. The city map used to pan only with the right mouse button or edge
+        // scroll, neither of which exists on a touch screen, so the map could not be moved on Android.
+        private Vector2 TouchStart, TouchLast;
+        private bool WasTouchDown;
+        /// <summary>True when the last touch moved far enough to be a drag: the map must not be clicked.</summary>
+        public bool TouchPanned { get; private set; }
         private bool MouseIsOn = true;
 
         public float GetIsoScale(int width, int height)
@@ -368,6 +376,40 @@ namespace FSO.Client.Rendering.City
             }
 
             var m_MouseState = Mouse.GetState();
+            if (FSOEnvironment.SoftwareKeyboard)
+            {
+                // touch: there is no real mouse, follow the active finger
+                var touch = state.MouseStates.FirstOrDefault();
+                if (touch != null) m_MouseState = touch.MouseState;
+            }
+            var touchPan = false;
+            if (FSOEnvironment.SoftwareKeyboard && Zoomed == TerrainZoomMode.Near && state.ProcessMouseEvents)
+            {
+                if (m_MouseState.LeftButton == ButtonState.Pressed)
+                {
+                    var cur = new Vector2(m_MouseState.X, m_MouseState.Y);
+                    if (!WasTouchDown)
+                    {
+                        TouchStart = TouchLast = cur;
+                        TouchPanned = false;
+                    }
+                    else
+                    {
+                        // a short press stays a tap (lot selection); past the dead zone it becomes a drag
+                        if (!TouchPanned && (cur - TouchStart).Length() > 16 * FSOEnvironment.DPIScaleFactor) TouchPanned = true;
+                        if (TouchPanned)
+                        {
+                            ClearCenter();
+                            m_TargVOffX += cur.X - TouchLast.X;
+                            m_TargVOffY -= cur.Y - TouchLast.Y;
+                            touchPan = true;
+                        }
+                        TouchLast = cur;
+                    }
+                    WasTouchDown = true;
+                }
+                else WasTouchDown = false; // TouchPanned is kept until the next touch starts, so the release is not a click
+            }
             if (m_MouseState.RightButton == ButtonState.Pressed && !WasRMBDown)
             {
                 m_MouseStart = new Vector2(m_MouseState.X, m_MouseState.Y); //if middle mouse button activated, record where we started pressing it (to use for panning)
@@ -390,7 +432,7 @@ namespace FSO.Client.Rendering.City
                         m_MouseState.X - m_MouseStart.X) / Math.PI) * 4) + 4;
                     ChangeCursor(dir);*/
                 }
-                else if (GlobalSettings.Default.EdgeScroll && state.ProcessMouseEvents) //edge scroll check - do this even if mouse events are blocked
+                else if (!touchPan && !FSOEnvironment.SoftwareKeyboard && GlobalSettings.Default.EdgeScroll && state.ProcessMouseEvents) //edge scroll check - do this even if mouse events are blocked
                 {
                     float scale = 1f / FSOEnvironment.DPIScaleFactor;
                     if (m_MouseState.X * scale > screen.ScreenWidth - 32)

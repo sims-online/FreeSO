@@ -8,6 +8,7 @@ namespace FSO.Client.UI.Panels
     public class UILoginDialog : UIDialog
     {
         private UITextEdit m_TxtAccName, m_TxtPass;
+        private UIButton m_RememberCheck;
         private Action Login;
 
         public UILoginDialog(Action login)
@@ -16,7 +17,7 @@ namespace FSO.Client.UI.Panels
             this.Login = login;
             this.Caption = GameFacade.Strings.GetString("UIText", "209", "1");
 
-            SetSize(350, 225);
+            SetSize(350, 255);
 
             m_TxtAccName = UITextEdit.CreateTextBox();
             m_TxtAccName.X = 20;
@@ -38,12 +39,32 @@ namespace FSO.Client.UI.Panels
             m_TxtPass.OnChange += M_TxtAccName_OnChange;
             m_TxtPass.OnEnterPress += new KeyPressDelegate(loginBtn_OnButtonClick);
             this.Add(m_TxtPass);
+            var saved = GlobalSettings.Default.RememberPassword ? GlobalSettings.Default.LoadPassword(m_TxtAccName.CurrentText) : null;
+            if (saved != null) m_TxtPass.CurrentText = saved;
+
+            // sims-online: "remember password"
+            var ru = UILanguageButton.IsRussian;
+            m_RememberCheck = new UIButton(GetTexture(0x49300000001)) // options_checkboxbtn
+            {
+                X = 22,
+                Y = 166,
+                Selected = GlobalSettings.Default.RememberPassword
+            };
+            m_RememberCheck.OnButtonClick += (btn) => { m_RememberCheck.Selected = !m_RememberCheck.Selected; };
+            this.Add(m_RememberCheck);
+            var rememberLabel = new UILabel
+            {
+                Caption = ru ? "Запомнить пароль" : "Remember password",
+                X = 48,
+                Y = 164
+            };
+            this.Add(rememberLabel);
 
             /** Login button **/
             var loginBtn = new UIButton
             {
                 X = 116,
-                Y = 170,
+                Y = 200,
                 Width = 100,
                 ID = "LoginButton",
                 Caption = GameFacade.Strings.GetString("UIText", "209", "2")
@@ -54,7 +75,7 @@ namespace FSO.Client.UI.Panels
             var exitBtn = new UIButton
             {
                 X = 226,
-                Y = 170,
+                Y = 200,
                 Width = 100,
                 ID = "ExitButton",
                 Caption = GameFacade.Strings.GetString("UIText", "209", "3")
@@ -125,6 +146,8 @@ namespace FSO.Client.UI.Panels
                 m_TxtAccName.CurrentText = value;
             }
         }
+
+        public bool RememberPassword => m_RememberCheck.Selected;
 
         public string Password
         {

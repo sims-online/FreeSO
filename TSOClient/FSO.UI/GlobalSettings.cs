@@ -68,6 +68,8 @@ namespace FSO.Client
             { "GraphicsWidth", "1024"},
             { "GraphicsHeight", "768"},
             { "LastUser", ""},
+            { "RememberPassword", "true"}, // sims-online: login dialog "remember password"
+            { "SavedLogin", ""},
             { "SkipIntro", "true"},
             { "DebugHead", "0"},
             { "DebugBody", "0"},
@@ -145,6 +147,41 @@ namespace FSO.Client
         public int GraphicsWidth { get; set; }
         public int GraphicsHeight { get; set; }
         public string LastUser { get; set; }
+        public bool RememberPassword { get; set; }
+        /// <summary>
+        /// sims-online: remembered password, tied to the server and the user name it was used with.
+        /// Only obfuscated (XOR + base64) so it isn't readable at a glance; the file itself is the user's own.
+        /// </summary>
+        public string SavedLogin { get; set; }
+
+        private static readonly byte[] LoginKey = System.Text.Encoding.UTF8.GetBytes("sims-online/FreeSO saved login");
+
+        private static byte[] Xor(byte[] data)
+        {
+            var result = new byte[data.Length];
+            for (int i = 0; i < data.Length; i++) result[i] = (byte)(data[i] ^ LoginKey[i % LoginKey.Length]);
+            return result;
+        }
+
+        public void StorePassword(string user, string password)
+        {
+            if (string.IsNullOrEmpty(password)) { SavedLogin = ""; return; }
+            var plain = (GameEntryUrl ?? "") + "\n" + user + "\n" + password;
+            SavedLogin = System.Convert.ToBase64String(Xor(System.Text.Encoding.UTF8.GetBytes(plain)));
+        }
+
+        /// <summary>The remembered password for this user on the current server, or null.</summary>
+        public string LoadPassword(string user)
+        {
+            if (string.IsNullOrEmpty(SavedLogin)) return null;
+            try
+            {
+                var parts = System.Text.Encoding.UTF8.GetString(Xor(System.Convert.FromBase64String(SavedLogin))).Split(new[] { '\n' }, 3);
+                if (parts.Length == 3 && parts[0] == (GameEntryUrl ?? "") && parts[1] == user) return parts[2];
+            }
+            catch (System.FormatException) { }
+            return null;
+        }
         public bool SkipIntro { get; set; }
         public ulong DebugHead { get; set; }
         public ulong DebugBody { get; set; }

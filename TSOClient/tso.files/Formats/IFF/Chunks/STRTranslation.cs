@@ -7,7 +7,8 @@ namespace FSO.Files.Formats.IFF.Chunks
     /// <summary>
     /// sims-online: client-side translation of game object strings (pie menu interactions, action names,
     /// dialog/event messages). TSO only shipped English, so the English text is looked up in a dictionary
-    /// file and replaced as the chunk is loaded. Only display strings are touched: TTAs, and STR# 301
+    /// file and replaced as the chunk is loaded. Only display strings are touched: TTAs, CTSS (catalog name and
+    /// description), and STR# 301
     /// (dialog strings) and 302 (action names); other STR# chunks may be used by object logic.
     /// </summary>
     public static class STRTranslation
@@ -54,7 +55,7 @@ namespace FSO.Files.Formats.IFF.Chunks
 
         public static void Apply(STR chunk)
         {
-            if (!(chunk is TTAs || (chunk.GetType() == typeof(STR) && (chunk.ChunkID == 301 || chunk.ChunkID == 302)))) return;
+            if (!(chunk is TTAs || chunk is CTSS || (chunk.GetType() == typeof(STR) && (chunk.ChunkID == 301 || chunk.ChunkID == 302)))) return;
             var set = chunk.LanguageSets[0];
             if (set?.Strings == null) return;
             foreach (var item in set.Strings)

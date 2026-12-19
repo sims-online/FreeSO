@@ -302,6 +302,16 @@ namespace FSO.Client.UI.Panels
             for (int i = 0; i < Holding.Group.Objects.Count; i++) Holding.Group.Objects[i].ExecuteEntryPoint(num, vm.Context, true); 
         }
 
+        /// <summary>
+        /// sims-online: put the held object back where it came from (what Escape does on desktop).
+        /// </summary>
+        public void ClearHeld()
+        {
+            if (Holding == null) return;
+            OnDelete(Holding, null);
+            ClearSelected();
+        }
+
         public void SellBack(UIElement button)
         {
             if (Holding == null || !Roommate) return;

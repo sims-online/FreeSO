@@ -47,6 +47,7 @@ namespace FSO.Client.UI.Panels
 
         public UIBuildMode(UILotControl lotController) : base("buildpanel", lotController)
         {
+            UpdateState.TouchCtrl = UpdateState.TouchShift = false;
             var gd = GameFacade.GraphicsDevice;
             var ui = Content.Content.Get().CustomUI;
 
@@ -190,7 +191,7 @@ namespace FSO.Client.UI.Panels
             SubtoolsSlider.Visible = showsubtools;
             PreviousPageButton.Visible = showsubtools;
             NextPageButton.Visible = showsubtools;
-            
+
             return;
         }
 

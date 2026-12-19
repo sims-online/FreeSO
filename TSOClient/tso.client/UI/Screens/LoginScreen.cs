@@ -224,6 +224,9 @@ namespace FSO.Client.UI.Screens
 
                 if (errorMsg.Message.StartsWith("INV-110")) {
                     LoginDialog.ClearPassword();
+                    // a wrong password must not be filled in again next time
+                    GlobalSettings.Default.StorePassword(LoginDialog.Username, null);
+                    GlobalSettings.Default.Save();
                 }
 
                 /** Error message intended for the user **/
@@ -275,6 +278,8 @@ namespace FSO.Client.UI.Screens
             try
             {
                 GlobalSettings.Default.LastUser = LoginDialog.Username;
+                GlobalSettings.Default.RememberPassword = LoginDialog.RememberPassword;
+                GlobalSettings.Default.StorePassword(LoginDialog.Username, LoginDialog.RememberPassword ? LoginDialog.Password : null);
                 GlobalSettings.Default.Save();
             } catch
             {

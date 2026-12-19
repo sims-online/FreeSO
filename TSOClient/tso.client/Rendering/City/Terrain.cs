@@ -984,6 +984,8 @@ namespace FSO.Client.Rendering.City
 
         public void Click(Point pt, UpdateState state)
         {
+            // a finger that dragged the map was panning, not picking a lot
+            if ((Camera as CityCamera2D)?.TouchPanned == true) return;
             // On touch devices there is no real mouse: Mouse.GetState() stays at (0,0), so pick the tile under the tap point.
             var currentTile = FSOEnvironment.SoftwareKeyboard ? GetHoverSquareAt(pt) : GetHoverSquare(null);
             var curTileInt = (currentTile == null) ? new int[] { -1, -1 } : new int[] { (int)currentTile.Value.X, (int)currentTile.Value.Y };

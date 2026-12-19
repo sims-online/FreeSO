@@ -27,9 +27,15 @@ namespace FSO.Common.Rendering.Framework.Model
         public MouseState MouseState;
         public int CurrentMouseID;
         public KeyboardState KeyboardState;
+        /// <summary>
+        /// sims-online: on-screen stand-ins for Shift and Ctrl (touch screens have no keyboard),
+        /// toggled by buttons in build mode and reset when the panel closes.
+        /// </summary>
+        public static bool TouchShift, TouchCtrl;
+
         public bool ShiftDown
         {
-            get { return KeyboardState.IsKeyDown(Keys.LeftShift) || KeyboardState.IsKeyDown(Keys.RightShift); }
+            get { return TouchShift || KeyboardState.IsKeyDown(Keys.LeftShift) || KeyboardState.IsKeyDown(Keys.RightShift); }
         }
         /// <summary>
         /// Right alt is treated as LeftCtrl+RightAlt so while right Alt is down, you cannot predict if left Ctrl is also down.
@@ -37,7 +43,7 @@ namespace FSO.Common.Rendering.Framework.Model
         /// </summary>
         public bool CtrlDown
         {
-            get { return (KeyboardState.IsKeyDown(Keys.LeftControl) && !KeyboardState.IsKeyDown(Keys.RightAlt)) || KeyboardState.IsKeyDown(Keys.RightControl); }
+            get { return TouchCtrl || (KeyboardState.IsKeyDown(Keys.LeftControl) && !KeyboardState.IsKeyDown(Keys.RightAlt)) || KeyboardState.IsKeyDown(Keys.RightControl); }
         }
         public bool AltDown
         {

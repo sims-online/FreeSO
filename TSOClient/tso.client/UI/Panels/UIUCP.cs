@@ -99,6 +99,7 @@ namespace FSO.Client.UI.Panels
         public UILabel MoneyText { get; set; }
 
         private UIContainer Panel;
+        private UITouchBuildModifiers TouchModifiers;
         public int CurrentPanel;
 
         private uint OldMoney;
@@ -630,6 +631,8 @@ namespace FSO.Client.UI.Panels
                         break;
                 }
                 DynamicOverlay.Remove(Panel);
+                if (TouchModifiers != null) { DynamicOverlay.Remove(TouchModifiers); TouchModifiers = null; }
+                UpdateState.TouchCtrl = UpdateState.TouchShift = false;
                 Panel = null;
 
                 if (Game.InLot)
@@ -705,6 +708,13 @@ namespace FSO.Client.UI.Panels
                         Panel.X = 177;
                         Panel.Y = 96;
                         DynamicOverlay.Add(Panel);
+                        // sims-online: touch stand-ins for Ctrl and Shift. They live beside the catalog panel
+                        // rather than inside it, because the panel is a cached container that would clip them.
+                        if (UITouchHoldActions.Enabled)
+                        {
+                            TouchModifiers = new UITouchBuildModifiers() { X = 466, Y = 30 };
+                            DynamicOverlay.Add(TouchModifiers);
+                        }
                         BuildModeButton.Selected = true;
                         SetFocus(UCPFocusMode.ActiveTab);
 
