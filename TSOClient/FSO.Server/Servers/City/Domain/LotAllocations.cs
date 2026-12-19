@@ -301,7 +301,8 @@ namespace FSO.Server.Servers.City.Domain
                             {
                                 if (avatarId == 0)
                                     openAction = ClaimAction.LOT_CLEANUP;
-                                else if (AllowGuestOpening && !ArchiveFreeRoam && !isRoommate && !isAdmin)
+                                // lots with admit_mode 4+ (public lots run by the server) are hosted for everyone, not opened read-only
+                                else if (AllowGuestOpening && !ArchiveFreeRoam && !isRoommate && !isAdmin && lot.admit_mode < 4)
                                     openAction = ClaimAction.LOT_SPECTATOR;
                                 else
                                     openAction = ClaimAction.LOT_HOST;

@@ -1307,7 +1307,8 @@ namespace FSO.Server.Servers.Lot.Domain
                     //sometimes avatars can be killed immediately after their kill timer starts (this frame will run the leave lot interaction)
                     //this works around that possibility. 
                     var preTickAvatars = Lot.Context.ObjectQueries.AvatarsByPersist.Values.ToList();
-                    var noRoomies = !IsSpectatorMode
+                    // public lots (admit_mode 4+) stay writable without roommates: no spectator switch, no kick
+                    var noRoomies = !IsSpectatorMode && LotPersist.admit_mode < 4
                         && !preTickAvatars.Any(x => x.KillTimeout == -1 && x.AvatarState.Permissions > VMTSOAvatarPermissions.Visitor);
 
                     try
