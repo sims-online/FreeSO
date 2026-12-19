@@ -790,6 +790,7 @@ namespace FSO.Server.Servers.Lot.Domain
         public void BlueprintReset()
         {
             var path = "Content/Blueprints/empty_lot_fso.xml";
+            string customPath = null;
 
             var floorClip = Rectangle.Empty;
             var offset = new Point();
@@ -821,6 +822,18 @@ namespace FSO.Server.Servers.Lot.Domain
                     path = Content.Content.Get().GetPath("housedata/blueprints/" + filename);
                 }
             }
+            else
+            {
+                // Admin-made starter lots: a blueprint placed in the NFS folder by the server admin
+                // is used once for the new lot with this database id, then renamed so it can't be reused.
+                var candidate = Path.Combine(Config.SimNFS, "Blueprints", Context.DbId + ".xml");
+                if (File.Exists(candidate))
+                {
+                    customPath = candidate;
+                    path = candidate;
+                    LOG.Info("Using custom blueprint " + candidate + " for new lot with dbid = " + Context.DbId);
+                }
+            }
             Lot.SendCommand(new VMBlueprintRestoreCmd
             {
                 JobLevel = jobLevel,
@@ -835,6 +848,28 @@ namespace FSO.Server.Servers.Lot.Domain
                 TargetSize = targetSize
             });
             Lot.Tick();
+
+            if (customPath != null)
+            {
+                // Size 5 (40x40 tiles), 2 floors; the road direction bits are set later by the terrain restore.
+                Lot.TSOState.Size = (Lot.TSOState.Size & ~0xFFFF) | 5;
+
+                foreach (var ent in Lot.Entities)
+                {
+                    if (ent is VMGameObject && ent.Position == LotTilePos.OUT_OF_WORLD && ent.MultitileGroup.BaseObject == ent
+                        && ent.Object.OBJ.GUID != 0 && ent.GetValue(VMStackObjectVariable.Hidden) == 0)
+                        LOG.Info($"Custom blueprint: object {ent.Object.OBJ.GUID:X8} ({ent.Object.OBJ.ChunkLabel}) is out of world (controller, or could not be placed)");
+                }
+
+                try
+                {
+                    File.Move(customPath, customPath + ".applied", true);
+                }
+                catch (Exception e)
+                {
+                    LOG.Warn("Could not rename custom blueprint " + customPath + ": " + e.Message);
+                }
+            }
             SaveRing();
         }
 
