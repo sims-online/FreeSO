@@ -43,9 +43,9 @@ namespace FSO.Files.Formats.tsodata
                 writer.WriteUInt32(NhoodID);
                 writer.WriteUInt32(SenderID);
 
-                writer.WriteLongPascalString(Subject);
-                writer.WriteLongPascalString(Body);
-                writer.WriteLongPascalString(SenderName);
+                writer.WriteLongPascalStringUTF8(Subject);
+                writer.WriteLongPascalStringUTF8(Body);
+                writer.WriteLongPascalStringUTF8(SenderName);
                 writer.WriteInt64(Time);
                 writer.WriteInt32((int)Type);
                 writer.WriteInt32((int)Flags);
@@ -64,9 +64,9 @@ namespace FSO.Files.Formats.tsodata
                 NhoodID = reader.ReadUInt32();
                 SenderID = reader.ReadUInt32();
 
-                Subject = reader.ReadLongPascalString();
-                Body = reader.ReadLongPascalString();
-                SenderName = reader.ReadLongPascalString();
+                Subject = reader.ReadLongPascalStringUTF8();
+                Body = reader.ReadLongPascalStringUTF8();
+                SenderName = reader.ReadLongPascalStringUTF8();
                 Time = reader.ReadInt64();
                 Type = (BulletinType)reader.ReadInt32();
                 Flags = (BulletinFlags)reader.ReadInt32();

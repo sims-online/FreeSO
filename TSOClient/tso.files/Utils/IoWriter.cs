@@ -189,6 +189,18 @@ namespace FSO.Files.Utils
         }
 
         /// <summary>
+        /// Writes a UTF-8 pascal string, prefixed by its length in bytes as a 16bit short.
+        /// For player text (mail, bulletins): the ASCII version turns every non-latin letter into '?'.
+        /// ASCII text gives the same bytes either way.
+        /// </summary>
+        public void WriteLongPascalStringUTF8(string value)
+        {
+            var bytes = Encoding.UTF8.GetBytes(value ?? "");
+            WriteInt16((short)bytes.Length);
+            WriteBytes(bytes);
+        }
+
+        /// <summary>
         /// Writes a C string to the current stream.
         /// </summary>
         public void WriteNullTerminatedString(string value)

@@ -241,6 +241,16 @@ namespace FSO.Files.Utils
         }
 
         /// <summary>
+        /// Reads a UTF-8 pascal string, prefixed by its length in bytes as a 16bit short.
+        /// Also reads strings written by WriteLongPascalString, as long as they are ASCII.
+        /// </summary>
+        public string ReadLongPascalStringUTF8()
+        {
+            var length = ReadInt16();
+            return Encoding.UTF8.GetString(Reader.ReadBytes(length));
+        }
+
+        /// <summary>
         /// Reads a C string from the current stream.
         /// </summary>
         /// <returns>A string.</returns>
