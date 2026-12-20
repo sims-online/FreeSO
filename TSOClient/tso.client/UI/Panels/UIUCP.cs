@@ -710,9 +710,10 @@ namespace FSO.Client.UI.Panels
                         DynamicOverlay.Add(Panel);
                         // sims-online: touch stand-ins for Ctrl and Shift. They live beside the catalog panel
                         // rather than inside it, because the panel is a cached container that would clip them.
+                        // Y = -50 keeps them above the item description that opens over the catalog.
                         if (UITouchHoldActions.Enabled)
                         {
-                            TouchModifiers = new UITouchBuildModifiers() { X = 466, Y = 30 };
+                            TouchModifiers = new UITouchBuildModifiers() { X = 466, Y = -50 };
                             DynamicOverlay.Add(TouchModifiers);
                         }
                         BuildModeButton.Selected = true;

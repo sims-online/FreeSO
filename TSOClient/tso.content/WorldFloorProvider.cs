@@ -66,9 +66,9 @@ namespace FSO.Content
                     FileName = "global",
                     Hardness = HardnessFromChunkName(far.ChunkLabel),
 
-                    Name = floorStrs.GetString((i - 1) * 3 + 1),
+                    Name = STRTranslation.Translate(floorStrs.GetString((i - 1) * 3 + 1)),
                     Price = int.Parse(floorStrs.GetString((i - 1) * 3 + 0)),
-                    Description = floorStrs.GetString((i - 1) * 3 + 2),
+                    Description = STRTranslation.Translate(floorStrs.GetString((i - 1) * 3 + 2)),
                 });
 
                 floorID++;
@@ -82,8 +82,8 @@ namespace FSO.Content
                 FileName = "global",
 
                 Price = int.Parse(waterStrs.GetString(0)),
-                Name = waterStrs.GetString(1),
-                Description = waterStrs.GetString(2)
+                Name = STRTranslation.Translate(waterStrs.GetString(1)),
+                Description = STRTranslation.Translate(waterStrs.GetString(2))
             });
 
             Entries.Add(65534, new FloorReference(this)
@@ -92,8 +92,8 @@ namespace FSO.Content
                 FileName = "global",
 
                 Price = int.Parse(waterStrs.GetString(3)),
-                Name = waterStrs.GetString(4),
-                Description = waterStrs.GetString(5)
+                Name = STRTranslation.Translate(waterStrs.GetString(4)),
+                Description = STRTranslation.Translate(waterStrs.GetString(5))
             });
 
 
@@ -138,9 +138,9 @@ namespace FSO.Content
                     FileName = Path.GetFileName(entry.ToString().Replace('\\', '/')).ToLowerInvariant(),
                     Hardness = HardnessFromChunkName(iff.GetLabel<SPR2>(1)),
 
-                    Name = catStrings.GetString(0),
+                    Name = STRTranslation.Translate(catStrings.GetString(0)),
                     Price = int.Parse(catStrings.GetString(1)),
-                    Description = catStrings.GetString(2)
+                    Description = STRTranslation.Translate(catStrings.GetString(2))
                 });
 
                 floorID++;
@@ -219,9 +219,9 @@ namespace FSO.Content
                         FileName = entry.Key,
                         Hardness = HardnessFromChunkName(iff.GetLabel<SPR2>(1)),
 
-                        Name = catStrings.GetString(0),
+                        Name = STRTranslation.Translate(catStrings.GetString(0)),
                         Price = int.Parse(catStrings.GetString(1)),
-                        Description = catStrings.GetString(2)
+                        Description = STRTranslation.Translate(catStrings.GetString(2))
                     });
 
                     floorID++;

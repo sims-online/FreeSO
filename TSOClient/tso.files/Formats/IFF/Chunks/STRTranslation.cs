@@ -53,6 +53,23 @@ namespace FSO.Files.Formats.IFF.Chunks
 
         private static string Normalize(string s) => s.Replace("\r\n", "\n").Replace('\r', '\n').Replace("\n", "\r\n");
 
+        /// <summary>
+        /// sims-online: translates one display string read outside the chunk hook. Wall and floor catalog text
+        /// (build.iff and the walls/floors archives) sits in STR# chunks next to prices that are parsed as
+        /// numbers, so those chunks aren't translated whole; the providers translate names and descriptions.
+        /// </summary>
+        public static string Translate(string s)
+        {
+            if (Table == null || s == null) return s;
+            if (!Table.TryGetValue(Normalize(s), out var tr)) return s;
+            if (s.IndexOf("\r\n", StringComparison.Ordinal) == -1)
+            {
+                if (s.IndexOf('\n') != -1) tr = tr.Replace("\r\n", "\n");
+                else if (s.IndexOf('\r') != -1) tr = tr.Replace("\r\n", "\r");
+            }
+            return tr;
+        }
+
         public static void Apply(STR chunk)
         {
             if (!(chunk is TTAs || chunk is CTSS || (chunk.GetType() == typeof(STR) && (chunk.ChunkID == 301 || chunk.ChunkID == 302)))) return;

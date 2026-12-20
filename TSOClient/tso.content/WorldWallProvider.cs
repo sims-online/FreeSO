@@ -107,8 +107,8 @@ namespace FSO.Content
                 if (buyIndex != -1)
                 {
                     price = int.Parse(styleStrs.GetString(buyIndex * 3));
-                    name = styleStrs.GetString(buyIndex * 3 + 1);
-                    description = styleStrs.GetString(buyIndex * 3 + 2);
+                    name = STRTranslation.Translate(styleStrs.GetString(buyIndex * 3 + 1));
+                    description = STRTranslation.Translate(styleStrs.GetString(buyIndex * 3 + 2));
                 }
 
                 this.AddWallStyle(new WallStyle
@@ -157,9 +157,9 @@ namespace FSO.Content
                         ID = wallID,
                         FileName = "global",
 
-                        Name = wallStrs.GetString((i - 1) * 3 + 1),
+                        Name = STRTranslation.Translate(wallStrs.GetString((i - 1) * 3 + 1)),
                         Price = int.Parse(wallStrs.GetString((i - 1) * 3 + 0)),
-                        Description = wallStrs.GetString((i - 1) * 3 + 2)
+                        Description = STRTranslation.Translate(wallStrs.GetString((i - 1) * 3 + 2))
                     });
                 }
 
@@ -213,9 +213,9 @@ namespace FSO.Content
                     ID = wallID,
                     FileName = Path.GetFileName(entry.ToString().Replace('\\', '/')).ToLowerInvariant(),
 
-                    Name = catStrings.GetString(0),
+                    Name = STRTranslation.Translate(catStrings.GetString(0)),
                     Price = int.Parse(catStrings.GetString(1)),
-                    Description = catStrings.GetString(2)
+                    Description = STRTranslation.Translate(catStrings.GetString(2))
                 });
 
                 wallID++;
@@ -268,9 +268,9 @@ namespace FSO.Content
                         ID = wallID,
                         FileName = entry.Key,
 
-                        Name = catStrings.GetString(0),
+                        Name = STRTranslation.Translate(catStrings.GetString(0)),
                         Price = int.Parse(catStrings.GetString(1)),
-                        Description = catStrings.GetString(2)
+                        Description = STRTranslation.Translate(catStrings.GetString(2))
                     });
 
                     wallID++;
