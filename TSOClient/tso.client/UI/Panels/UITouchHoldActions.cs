@@ -55,6 +55,8 @@ namespace FSO.Client.UI.Panels
             Add(CancelButton);
             Add(InventoryButton);
             Add(SellButton);
+            // match LastBought = false, so a catalog object held first shows only "put back"
+            InventoryButton.Visible = SellButton.Visible = false;
             Visible = false;
             GameResized();
         }
